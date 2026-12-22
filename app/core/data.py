@@ -9,18 +9,20 @@ from pathlib import Path
 import pandas as pd
 
 from src.graph import club_graph
-from src.paths import OUTPUTS, load_inputs
+from src.paths import DATA, OUTPUTS, data_dir, load_inputs
 
 # Dosya -> sahibi. Sayfalar eksik dosyada "kimin işi" yazabilsin diye.
 OUTPUT_OWNERS = {
-    "pagerank.csv": "Muhammet",
-    "communities.csv": "Selami", "betweenness.csv": "Selami",
-    "divrank.csv": "Yunus", "stats.csv": "Yunus", "degrees.csv": "Yunus",
-    "embeddings.csv": "Yunus",
-    "simrank.csv": "Batuhan", "predictions.csv": "Batuhan", "model_scores.csv": "Batuhan",
+    "pagerank.csv": "Muhammet", "pagerank_value.csv": "Muhammet",
+    "communities.csv": "Selami", "betweenness.csv": "Selami", "community_seeds.csv": "Selami",
+    "community_league.csv": "Selami", "community_scores.csv": "Selami", "findings.csv": "Selami",
+    "divrank.csv": "Yunus", "stats.csv": "Yunus", "degrees.csv": "Yunus", "diversity.csv": "Yunus",
+    "embeddings.csv": "Yunus", "embeddings_2d.csv": "Yunus",
+    "simrank.csv": "Batuhan", "simrank_compare.csv": "Batuhan", "predictions.csv": "Batuhan",
+    "model_scores.csv": "Batuhan", "feature_importance.csv": "Batuhan",
 }
 
-INDEXED = {"simrank.csv", "embeddings.csv"}
+INDEXED = {"simrank.csv", "embeddings.csv", "community_league.csv"}
 
 
 def read_output(name: str, folder: Path = OUTPUTS) -> pd.DataFrame | None:
@@ -28,6 +30,19 @@ def read_output(name: str, folder: Path = OUTPUTS) -> pd.DataFrame | None:
     if not path.exists():
         return None
     return pd.read_csv(path, index_col=0 if name in INDEXED else None)
+
+
+def finding(page: str, folder: Path = OUTPUTS) -> str | None:
+    """Sayfanın sonuç cümlesi (src/findings.py üretir). Yoksa None."""
+    df = read_output("findings.csv", folder)
+    if df is None or page not in set(df["page"]):
+        return None
+    return str(df.loc[df["page"] == page, "text"].iloc[0])
+
+
+def fee_label() -> str:
+    """Gerçek veri milyon €, örnek veri milyon £."""
+    return "Bonservis (M€)" if data_dir() == DATA / "processed" else "Bonservis (M£)"
 
 
 def inputs():

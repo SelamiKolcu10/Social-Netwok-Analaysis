@@ -16,6 +16,7 @@ from app.core.theme import ACCENT, CSS, INK, LEAGUE_COLORS, LINE, OWNERS
 # ---- veri (önbellekli sarmalayıcılar) --------------------------------------
 read_output = st.cache_data(data.read_output)
 club_profile = st.cache_data(data.club_profile)
+finding = st.cache_data(data.finding)
 
 
 @st.cache_resource
@@ -106,3 +107,17 @@ def club_card(club: str, league: str) -> None:
       <div class="pfc-sub">En benzer 3 kulüp · SimRank</div>{sim_html or '<div class="pfc-row"><span>—</span></div>'}
       <div class="pfc-sub">Olası 3 transfer · Tahmin</div>{lik_html or '<div class="pfc-row"><span>—</span></div>'}
     </div>""", unsafe_allow_html=True)
+
+
+# ---- dağılım grafiği ------------------------------------------------------------
+def league_scatter(df: pd.DataFrame, x: str = "x", y: str = "y", height: int = 460) -> None:
+    """Kulüp noktaları, lig renginde ve etiketli (Node2Vec 2B görünümü için).
+    df: club, league, x, y sütunları."""
+    import altair as alt
+    color = alt.Color("league:N", title="Lig", scale=alt.Scale(domain=list(LEAGUE_COLORS),
+                                                              range=list(LEAGUE_COLORS.values())))
+    base = alt.Chart(df).encode(x=alt.X(x, title=None, axis=alt.Axis(labels=False, ticks=False)),
+                                y=alt.Y(y, title=None, axis=alt.Axis(labels=False, ticks=False)))
+    points = base.mark_circle(size=110, opacity=.9).encode(color=color, tooltip=["club", "league"])
+    labels = base.mark_text(dx=7, align="left", fontSize=11, color=INK).encode(text="club")
+    st.altair_chart((points + labels).properties(height=height), width="stretch")

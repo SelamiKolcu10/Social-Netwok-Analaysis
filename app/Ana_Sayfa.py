@@ -2,11 +2,11 @@
 import boot  # noqa: F401
 import streamlit as st
 
-from app.core import ui
+from app.core import data, ui
 from app.core.theme import LEAGUE_COLORS
 
 ui.page_header("PageRank FC", "Selami",
-               "6 ligin değerli kulüpleri arasındaki transfer ağı: kim güçlü, kim köprü, kim kime benziyor.")
+               ui.finding("home") or "6 ligin değerli kulüpleri arasındaki transfer ağı: kim güçlü, kim köprü, kim kime benziyor.")
 transfers, clubs, G = ui.inputs()
 com = ui.read_output("communities.csv")
 
@@ -44,5 +44,5 @@ with right:
 st.subheader(f"{club} transferleri")
 t = transfers[(transfers["from_club"] == club) | (transfers["to_club"] == club)]
 st.dataframe(t.rename(columns={"player": "Oyuncu", "from_club": "Nereden", "to_club": "Nereye",
-                               "season": "Sezon", "fee": "Bonservis (M£)"}),
+                               "season": "Sezon", "fee": data.fee_label()}),
              hide_index=True, width="stretch")
