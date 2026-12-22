@@ -1,0 +1,818 @@
+player,from_club,to_club,season,fee
+Pierre-Emerick Aubameyang,Arsenal,Barcelona,21/22,0.0
+Mattéo Guendouzi,Arsenal,Marseille,21/22,0.0
+Sead Kolasinac,Arsenal,Marseille,21/22,0.0
+William Saliba,Arsenal,Marseille,21/22,0.0
+Joe Willock,Arsenal,Newcastle,21/22,29.4
+Héctor Bellerín,Arsenal,Real Betis,21/22,0.0
+Ainsley Maitland-Niles,Arsenal,Roma,21/22,0.0
+Sam Lammers,Atalanta,Frankfurt,21/22,0.0
+Robin Gosens,Atalanta,Inter,21/22,0.0
+Roger Ibañez,Atalanta,Roma,21/22,11.8
+Cristian Romero,Atalanta,Tottenham,21/22,0.0
+Pierluigi Gollini,Atalanta,Tottenham,21/22,0.0
+Javi Montero,Atlético,Beşiktaş,21/22,0.75
+Saúl Ñíguez,Atlético,Chelsea,21/22,0.0
+Ivo Grbic,Atlético,Lille,21/22,0.0
+Kieran Trippier,Atlético,Newcastle,21/22,14.0
+Antoine Griezmann,Barcelona,Atlético,21/22,0.0
+Miralem Pjanić,Barcelona,Beşiktaş,21/22,0.0
+Iñaki Peña,Barcelona,Galatasaray,21/22,0.0
+Lionel Messi,Barcelona,PSG,21/22,0.0
+Ilaix Moriba,Barcelona,RB Leipzig,21/22,16.6
+Emerson Royal,Barcelona,Tottenham,21/22,25.0
+Jérôme Boateng,Bayern,Lyon,21/22,0.0
+Alexander Nübel,Bayern,Monaco,21/22,0.0
+David Alaba,Bayern,Real Madrid,21/22,0.0
+Mert Günok,Başakşehir,Beşiktaş,21/22,1.3
+Léo Duarte,Başakşehir,Milan,21/22,0.0
+Cemali Sertel,Başakşehir,Rizespor,21/22,0.0
+Ponck,Başakşehir,Rizespor,21/22,0.0
+Edin Visca,Başakşehir,Trabzonspor,21/22,4.3
+Salih Uçan,Beşiktaş,Başakşehir,21/22,0.0
+Tyler Boyd,Beşiktaş,Rizespor,21/22,0.0
+Dorukhan Toköz,Beşiktaş,Trabzonspor,21/22,0.0
+Diego Rico,Bournemouth,Real Sociedad,21/22,0.5
+Arnaut Danjuma,Bournemouth,Villarreal,21/22,23.5
+Davide Zappacosta,Chelsea,Atalanta,21/22,9.0
+Michy Batshuayi,Chelsea,Beşiktaş,21/22,0.0
+Emerson,Chelsea,Lyon,21/22,0.0
+Fikayo Tomori,Chelsea,Milan,21/22,35.3
+Olivier Giroud,Chelsea,Milan,21/22,4.8
+Tiemoué Bakayoko,Chelsea,Milan,21/22,0.0
+Tammy Abraham,Chelsea,Roma,21/22,41.0
+Ansgar Knauff,Dortmund,Frankfurt,21/22,0.0
+Jadon Sancho,Dortmund,Man Utd,21/22,85.0
+Leonardo Balerdi,Dortmund,Marseille,21/22,11.0
+Reinier,Dortmund,Real Madrid,21/22,0.0
+Ömer Beyaz,Fenerbahçe,Stuttgart,21/22,0.0
+André Silva,Frankfurt,RB Leipzig,21/22,23.0
+Baptiste Santamaria,Freiburg,Rennes,21/22,14.0
+Şener Özbayraklı,Galatasaray,Başakşehir,21/22,0.0
+Aytaç Kara,Galatasaray,Göztepe,21/22,0.0
+Nahuel Bustos,Girona,Man City,21/22,0.0
+Soner Aydoğdu,Göztepe,Başakşehir,21/22,0.0
+Alpaslan Öztürk,Göztepe,Galatasaray,21/22,0.0
+Romelu Lukaku,Inter,Chelsea,21/22,113.0
+Matteo Politano,Inter,Napoli,21/22,22.1
+Achraf Hakimi,Inter,PSG,21/22,68.0
+Cristian Romero,Juventus,Atalanta,21/22,17.0
+Merih Demiral,Juventus,Atalanta,21/22,0.0
+Álvaro Morata,Juventus,Atlético,21/22,0.0
+Stefano Gori,Juventus,Como,21/22,0.0
+Cristiano Ronaldo,Juventus,Man Utd,21/22,17.0
+Dejan Kulusevski,Juventus,Tottenham,21/22,0.0
+Rodrigo Bentancur,Juventus,Tottenham,21/22,19.0
+Joaquín Correa,Lazio,Inter,21/22,0.0
+Loïc Badé,Lens,Rennes,21/22,17.0
+Emrehan Gedikli,Leverkusen,Trabzonspor,21/22,0.8
+Reinildo Mandava,Lille,Atlético,21/22,3.0
+Mike Maignan,Lille,Milan,21/22,16.4
+Nathaniel Phillips,Liverpool,Bournemouth,21/22,0.0
+Xherdan Shaqiri,Liverpool,Lyon,21/22,6.0
+Georginio Wijnaldum,Liverpool,PSG,21/22,0.0
+Memphis Depay,Lyon,Barcelona,21/22,0.0
+Jean Lucas,Lyon,Monaco,21/22,11.0
+Bruno Guimarães,Lyon,Newcastle,21/22,42.1
+Eric García,Man City,Barcelona,21/22,0.0
+Ferran Torres,Man City,Barcelona,21/22,55.0
+Angeliño,Man City,RB Leipzig,21/22,18.0
+Axel Tuanzebe,Man Utd,Napoli,21/22,0.0
+Arkadiusz Milik,Marseille,Napoli,21/22,0.0
+Lucas Perrin,Marseille,Strasbourg,21/22,0.0
+Jens Petter Hauge,Milan,Frankfurt,21/22,0.0
+Hakan Çalhanoğlu,Milan,Inter,21/22,0.0
+Gianluigi Donnarumma,Milan,PSG,21/22,0.0
+Benjamin Lecomte,Monaco,Atlético,21/22,0.0
+Fodé Ballo-Touré,Monaco,Milan,21/22,5.4
+Pietro Pellegri,Monaco,Milan,21/22,0.0
+Benjamin Henrichs,Monaco,RB Leipzig,21/22,15.0
+Enzo Millot,Monaco,Stuttgart,21/22,1.75
+Elseid Hysaj,Napoli,Lazio,21/22,0.0
+Freddie Woodman,Newcastle,Bournemouth,21/22,0.0
+Mitchel Bakker,PSG,Leverkusen,21/22,7.0
+Dayot Upamecano,RB Leipzig,Bayern,21/22,42.5
+Marcel Sabitzer,RB Leipzig,Bayern,21/22,15.0
+Ibrahima Konaté,RB Leipzig,Liverpool,21/22,40.0
+Alexander Sørloth,RB Leipzig,Real Sociedad,21/22,0.0
+Emerson Royal,Real Betis,Barcelona,21/22,14.0
+Aïssa Mandi,Real Betis,Villarreal,21/22,0.0
+Martin Ødegaard,Real Madrid,Arsenal,21/22,35.0
+Raphaël Varane,Real Madrid,Man Utd,21/22,40.0
+Sergio Ramos,Real Madrid,PSG,21/22,0.0
+Willian José,Real Sociedad,Real Betis,21/22,0.0
+Sacha Boey,Rennes,Galatasaray,21/22,5.65
+Damien Da Silva,Rennes,Lyon,21/22,0.0
+Eduardo Camavinga,Rennes,Real Madrid,21/22,31.0
+Gerzino Nyamsi,Rennes,Strasbourg,21/22,1.5
+İsmail Köybaşı,Rizespor,Trabzonspor,21/22,0.0
+Edin Dzeko,Roma,Inter,21/22,2.8
+Pedro,Roma,Lazio,21/22,0.0
+Cengiz Ünder,Roma,Marseille,21/22,0.0
+Pau López,Roma,Marseille,21/22,0.0
+Alessandro Florenzi,Roma,Milan,21/22,0.0
+Juan Jesus,Roma,Napoli,21/22,0.0
+Borja Mayoral,Roma,Real Madrid,21/22,0.0
+Mohamed Simakan,Strasbourg,RB Leipzig,21/22,15.0
+Konstantinos Mavropanos,Stuttgart,Arsenal,21/22,0.0
+Gregor Kobel,Stuttgart,Dortmund,21/22,15.0
+Jens Grahl,Stuttgart,Frankfurt,21/22,0.25
+Tanguy Ndombélé,Tottenham,Lyon,21/22,0.0
+Giovani Lo Celso,Tottenham,Villarreal,21/22,0.0
+Juan Foyth,Tottenham,Villarreal,21/22,15.0
+Yusuf Sarı,Trabzonspor,Rizespor,21/22,0.0
+Iván Martín,Villarreal,Girona,21/22,0.0
+Álex Baena,Villarreal,Girona,21/22,0.0
+Héctor Bellerín,Arsenal,Barcelona,22/23,0.0
+Lucas Torreira,Arsenal,Galatasaray,22/23,6.0
+Alexandre Lacazette,Arsenal,Lyon,22/23,0.0
+Mattéo Guendouzi,Arsenal,Marseille,22/23,11.0
+Nuno Tavares,Arsenal,Marseille,22/23,0.0
+Konstantinos Mavropanos,Arsenal,Stuttgart,22/23,3.2
+Robin Gosens,Atalanta,Inter,22/23,27.4
+Ruslan Malinovskyi,Atalanta,Marseille,22/23,0.0
+Pierluigi Gollini,Atalanta,Napoli,22/23,0.0
+Cristian Romero,Atalanta,Tottenham,22/23,53.8
+Antoine Griezmann,Atlético,Barcelona,22/23,0.0
+João Félix,Atlético,Chelsea,22/23,0.0
+Rodrigo Riquelme,Atlético,Girona,22/23,0.0
+Memphis Depay,Barcelona,Atlético,22/23,3.0
+Neto,Barcelona,Bournemouth,22/23,0.0
+Pierre-Emerick Aubameyang,Barcelona,Chelsea,22/23,12.0
+Sergiño Dest,Barcelona,Milan,22/23,0.0
+Clément Lenglet,Barcelona,Tottenham,22/23,0.0
+Robert Lewandowski,Bayern,Barcelona,22/23,45.0
+Niklas Süle,Bayern,Dortmund,22/23,0.0
+Corentin Tolisso,Bayern,Lyon,22/23,0.0
+Marcel Sabitzer,Bayern,Man Utd,22/23,0.0
+Okechukwu Azubuike,Başakşehir,Rizespor,22/23,
+Ajdin Hasic,Beşiktaş,Göztepe,22/23,0.0
+Emirhan Delibaş,Beşiktaş,Göztepe,22/23,0.0
+Jorginho,Chelsea,Arsenal,22/23,11.3
+Andreas Christensen,Chelsea,Barcelona,22/23,0.0
+Marcos Alonso,Chelsea,Barcelona,22/23,0.0
+Michy Batshuayi,Chelsea,Fenerbahçe,22/23,3.5
+Callum Hudson-Odoi,Chelsea,Leverkusen,22/23,0.0
+Malang Sarr,Chelsea,Monaco,22/23,0.0
+Timo Werner,Chelsea,RB Leipzig,22/23,20.0
+Antonio Rüdiger,Chelsea,Real Madrid,22/23,0.0
+Axel Witsel,Dortmund,Atlético,22/23,0.0
+Erling Haaland,Dortmund,Man City,22/23,60.0
+Manuel Akanji,Dortmund,Man City,22/23,20.0
+Emir Ortakaya,Fenerbahçe,Göztepe,22/23,0.0
+Min-jae Kim,Fenerbahçe,Napoli,22/23,19.0
+Ansgar Knauff,Frankfurt,Dortmund,22/23,0.0
+Filip Kostić,Frankfurt,Juventus,22/23,14.7
+Nico Schlotterbeck,Freiburg,Dortmund,22/23,20.0
+Bartuğ Elmaz,Galatasaray,Marseille,22/23,0.0
+Iván Martín,Girona,Villarreal,22/23,0.0
+Ramón Terrats,Girona,Villarreal,22/23,0.0
+İrfan Can Eğribayat,Göztepe,Fenerbahçe,22/23,0.0
+David Raum,Hoffenheim,RB Leipzig,22/23,26.0
+Cesare Casadei,Inter,Chelsea,22/23,14.86
+Matías Vecino,Inter,Lazio,22/23,0.0
+Alexis Sánchez,Inter,Marseille,22/23,0.0
+Ivan Perišić,Inter,Tottenham,22/23,0.0
+Merih Demiral,Juventus,Atalanta,22/23,21.0
+Matthijs de Ligt,Juventus,Bayern,22/23,67.0
+Denis Zakaria,Juventus,Chelsea,22/23,0.0
+Luca Pellegrini,Juventus,Frankfurt,22/23,0.0
+Luca Pellegrini,Juventus,Lazio,22/23,0.0
+Arthur Melo,Juventus,Liverpool,22/23,0.0
+Paulo Dybala,Juventus,Roma,22/23,0.0
+Francesco Acerbi,Lazio,Inter,22/23,0.0
+Joaquín Correa,Lazio,Inter,22/23,27.3
+Luiz Felipe,Lazio,Real Betis,22/23,0.0
+Pepe Reina,Lazio,Villarreal,22/23,0.0
+Jonathan Clauss,Lens,Marseille,22/23,7.5
+Christopher Wooh,Lens,Rennes,22/23,9.0
+Lucas Alario,Leverkusen,Frankfurt,22/23,6.0
+Sven Botman,Lille,Newcastle,22/23,37.0
+Renato Sanches,Lille,PSG,22/23,15.0
+Zeki Çelik,Lille,Roma,22/23,7.4
+Yusuf Yazıcı,Lille,Trabzonspor,22/23,0.0
+Sadio Mané,Liverpool,Bayern,22/23,32.0
+Divock Origi,Liverpool,Milan,22/23,0.0
+Takumi Minamino,Liverpool,Monaco,22/23,15.0
+Malo Gusto,Lyon,Chelsea,22/23,30.0
+Léo Dubois,Lyon,Galatasaray,22/23,2.5
+Gabriel Jesus,Man City,Arsenal,22/23,52.2
+Oleksandr Zinchenko,Man City,Arsenal,22/23,35.0
+João Cancelo,Man City,Bayern,22/23,0.0
+Raheem Sterling,Man City,Chelsea,22/23,56.2
+Yan Couto,Man City,Girona,22/23,0.0
+Yangel Herrera,Man City,Girona,22/23,0.0
+Issa Kaboré,Man City,Marseille,22/23,0.0
+Juan Mata,Man Utd,Galatasaray,22/23,0.0
+Paul Pogba,Man Utd,Juventus,22/23,0.0
+Eric Bailly,Man Utd,Marseille,22/23,0.0
+Nemanja Matić,Man Utd,Roma,22/23,0.0
+Luan Peres,Marseille,Fenerbahçe,22/23,5.23
+Arkadiusz Milik,Marseille,Juventus,22/23,0.0
+Steve Mandanda,Marseille,Rennes,22/23,0.0
+Lucas Perrin,Marseille,Strasbourg,22/23,1.5
+Franck Kessié,Milan,Barcelona,22/23,0.0
+Léo Duarte,Milan,Başakşehir,22/23,2.0
+Tiemoué Bakayoko,Milan,Chelsea,22/23,0.0
+Jens Petter Hauge,Milan,Frankfurt,22/23,8.2
+Alessio Romagnoli,Milan,Lazio,22/23,0.0
+Brahim Díaz,Milan,Real Madrid,22/23,0.0
+Alexander Nübel,Monaco,Bayern,22/23,0.0
+Benoît Badiashile,Monaco,Chelsea,22/23,38.0
+Aurélien Tchouaméni,Monaco,Real Madrid,22/23,80.0
+Jean-Eudes Aholou,Monaco,Strasbourg,22/23,3.0
+Kalidou Koulibaly,Napoli,Chelsea,22/23,41.9
+Dries Mertens,Napoli,Galatasaray,22/23,0.0
+Adam Ounas,Napoli,Lille,22/23,2.5
+Arkadiusz Milik,Napoli,Marseille,22/23,9.7
+Fabián Ruiz,Napoli,PSG,22/23,22.5
+Martin Dúbravka,Newcastle,Man Utd,22/23,0.0
+Ander Herrera,PSG,Athletic Club,22/23,0.0
+Junior Dina Ebimbe,PSG,Frankfurt,22/23,0.0
+Mauro Icardi,PSG,Galatasaray,22/23,0.0
+Leandro Paredes,PSG,Juventus,22/23,0.0
+Ángel Di María,PSG,Juventus,22/23,0.0
+Arnaud Kalimuendo,PSG,Rennes,22/23,20.0
+Georginio Wijnaldum,PSG,Roma,22/23,0.0
+Ademola Lookman,RB Leipzig,Atalanta,22/23,16.1
+Angeliño,RB Leipzig,Hoffenheim,22/23,0.0
+Nordi Mukiele,RB Leipzig,PSG,22/23,12.0
+Marc Bartra,Real Betis,Trabzonspor,22/23,1.25
+Miguel Gutiérrez,Real Madrid,Girona,22/23,11.0
+Reinier,Real Madrid,Girona,22/23,0.0
+Casemiro,Real Madrid,Man Utd,22/23,70.65
+Takefusa Kubo,Real Madrid,Real Sociedad,22/23,6.5
+Alexander Isak,Real Sociedad,Newcastle,22/23,77.5
+Willian José,Real Sociedad,Real Betis,22/23,10.0
+Mathys Tel,Rennes,Bayern,22/23,20.0
+Alfred Gomis,Rennes,Como,22/23,0.0
+Jonas Martin,Rennes,Lille,22/23,0.0
+Serhou Guirassy,Rennes,Stuttgart,22/23,0.0
+Matías Viña,Roma,Bournemouth,22/23,0.0
+Nicolò Zaniolo,Roma,Galatasaray,22/23,15.0
+Henrikh Mkhitaryan,Roma,Inter,22/23,0.0
+Cengiz Ünder,Roma,Marseille,22/23,11.4
+Jordan Veretout,Roma,Marseille,22/23,12.45
+Pau López,Roma,Marseille,22/23,12.0
+Alessandro Florenzi,Roma,Milan,22/23,2.65
+Adrien Thomasson,Strasbourg,Lens,22/23,3.9
+Cristian Romero,Tottenham,Atalanta,22/23,0.0
+Matt Doherty,Tottenham,Atlético,22/23,0.0
+Sergio Reguilón,Tottenham,Atlético,22/23,0.0
+Dejan Kulusevski,Tottenham,Juventus,22/23,0.0
+Tanguy Ndombélé,Tottenham,Napoli,22/23,0.0
+Djed Spence,Tottenham,Rennes,22/23,0.0
+Joe Rodon,Tottenham,Rennes,22/23,0.0
+İsmail Köybaşı,Trabzonspor,Göztepe,22/23,0.0
+Arnaut Danjuma,Villarreal,Tottenham,22/23,0.0
+Granit Xhaka,Arsenal,Leverkusen,23/24,15.0
+Ainsley Maitland-Niles,Arsenal,Lyon,23/24,0.0
+Folarin Balogun,Arsenal,Monaco,23/24,30.0
+Kieran Tierney,Arsenal,Real Sociedad,23/24,0.0
+Nicolas Pépé,Arsenal,Trabzonspor,23/24,0.0
+Rasmus Højlund,Atalanta,Man Utd,23/24,79.8
+Ruslan Malinovskyi,Atalanta,Marseille,23/24,10.0
+Marco Sportiello,Atalanta,Milan,23/24,0.0
+Iñigo Martínez,Athletic Club,Barcelona,23/24,0.0
+João Félix,Atlético,Barcelona,23/24,0.0
+Çağlar Söyüncü,Atlético,Fenerbahçe,23/24,0.0
+Geoffrey Kondogbia,Atlético,Marseille,23/24,8.0
+Renan Lodi,Atlético,Marseille,23/24,20.6
+Javi Galán,Atlético,Real Sociedad,23/24,0.0
+Antoine Griezmann,Barcelona,Atlético,23/24,22.0
+Eric García,Barcelona,Girona,23/24,0.0
+Pablo Torre,Barcelona,Girona,23/24,0.0
+Samuel Umtiti,Barcelona,Lille,23/24,0.0
+Ousmane Dembélé,Barcelona,PSG,23/24,50.0
+Abde Ezzalzouli,Barcelona,Real Betis,23/24,7.5
+Chadi Riad,Barcelona,Real Betis,23/24,0.0
+Marcel Sabitzer,Bayern,Dortmund,23/24,19.0
+Daley Blind,Bayern,Girona,23/24,0.0
+Benjamin Pavard,Bayern,Inter,23/24,32.4
+Yann Sommer,Bayern,Inter,23/24,6.9
+Josip Stanisic,Bayern,Leverkusen,23/24,0.0
+Ryan Gravenberch,Bayern,Liverpool,23/24,40.0
+Lucas Hernández,Bayern,PSG,23/24,45.0
+Alexander Nübel,Bayern,Stuttgart,23/24,0.0
+Jean Onana,Beşiktaş,Marseille,23/24,0.0
+Eric Bailly,Beşiktaş,Villarreal,23/24,0.0
+Hamed Traoré,Bournemouth,Napoli,23/24,0.0
+Kai Havertz,Chelsea,Arsenal,23/24,75.0
+César Azpilicueta,Chelsea,Atlético,23/24,0.0
+Ian Maatsen,Chelsea,Dortmund,23/24,0.0
+Hakim Ziyech,Chelsea,Galatasaray,23/24,0.0
+Diego Moreira,Chelsea,Lyon,23/24,0.0
+Mateo Kovacic,Chelsea,Man City,23/24,29.1
+Mason Mount,Chelsea,Man Utd,23/24,67.7
+Pierre-Emerick Aubameyang,Chelsea,Marseille,23/24,0.0
+Christian Pulisic,Chelsea,Milan,23/24,20.8
+Ruben Loftus-Cheek,Chelsea,Milan,23/24,18.9
+Lewis Hall,Chelsea,Newcastle,23/24,0.0
+Kepa Arrizabalaga,Chelsea,Real Madrid,23/24,0.0
+Romelu Lukaku,Chelsea,Roma,23/24,0.0
+Andrey Santos,Chelsea,Strasbourg,23/24,0.0
+Ângelo,Chelsea,Strasbourg,23/24,0.0
+Raphaël Guerreiro,Dortmund,Bayern,23/24,0.0
+Ansgar Knauff,Dortmund,Frankfurt,23/24,5.0
+Jude Bellingham,Dortmund,Real Madrid,23/24,127.0
+Thomas Meunier,Dortmund,Trabzonspor,23/24,0.0
+Dimitrios Pelkas,Fenerbahçe,Başakşehir,23/24,0.0
+Attila Szalai,Fenerbahçe,Hoffenheim,23/24,12.3
+Altay Bayındır,Fenerbahçe,Man Utd,23/24,5.0
+Arda Güler,Fenerbahçe,Real Madrid,23/24,28.0
+Daichi Kamada,Frankfurt,Lazio,23/24,0.0
+Jesper Lindstrøm,Frankfurt,Napoli,23/24,30.0
+Randal Kolo Muani,Frankfurt,PSG,23/24,95.0
+Christopher Lenz,Frankfurt,RB Leipzig,23/24,1.0
+Evan Ndicka,Frankfurt,Roma,23/24,0.0
+Woo-yeong Jeong,Freiburg,Stuttgart,23/24,3.8
+Sacha Boey,Galatasaray,Bayern,23/24,30.0
+Léo Dubois,Galatasaray,Başakşehir,23/24,0.0
+Cédric Bakambu,Galatasaray,Real Betis,23/24,5.0
+Emre Kılınç,Galatasaray,Samsunspor,23/24,0.0
+Okan Kocuk,Galatasaray,Samsunspor,23/24,0.0
+Taylan Antalyalı,Galatasaray,Samsunspor,23/24,0.0
+Oriol Romeu,Girona,Barcelona,23/24,3.4
+Yan Couto,Girona,Man City,23/24,0.0
+Ramón Terrats,Girona,Villarreal,23/24,2.5
+İrfan Can Eğribayat,Göztepe,Fenerbahçe,23/24,1.2
+Attila Szalai,Hoffenheim,Freiburg,23/24,0.0
+Christoph Baumgartner,Hoffenheim,RB Leipzig,23/24,25.5
+Angelo Stiller,Hoffenheim,Stuttgart,23/24,5.5
+Ionuț Radu,Inter,Bournemouth,23/24,0.0
+Edin Dzeko,Inter,Fenerbahçe,23/24,0.0
+André Onana,Inter,Man Utd,23/24,50.2
+Joaquín Correa,Inter,Marseille,23/24,0.0
+Milan Škriniar,Inter,PSG,23/24,0.0
+Juan Cuadrado,Juventus,Inter,23/24,0.0
+Nicolò Rovella,Juventus,Lazio,23/24,0.0
+Denis Zakaria,Juventus,Monaco,23/24,20.0
+Dean Huijsen,Juventus,Roma,23/24,0.0
+Mohamed Ihattaren,Juventus,Samsunspor,23/24,0.0
+Dejan Kulusevski,Juventus,Tottenham,23/24,30.0
+Francesco Acerbi,Lazio,Inter,23/24,4.0
+Luka Romero,Lazio,Milan,23/24,0.0
+Jean Onana,Lens,Beşiktaş,23/24,4.04
+Loïs Openda,Lens,RB Leipzig,23/24,40.0
+Mitchel Bakker,Leverkusen,Atalanta,23/24,8.8
+Kerem Demirbay,Leverkusen,Galatasaray,23/24,3.7
+Sardar Azmoun,Leverkusen,Roma,23/24,0.0
+Tiago Djaló,Lille,Juventus,23/24,5.1
+Timothy Weah,Lille,Juventus,23/24,12.5
+Alex Oxlade-Chamberlain,Liverpool,Beşiktaş,23/24,0.0
+Fábio Carvalho,Liverpool,RB Leipzig,23/24,0.0
+Romain Faivre,Lyon,Bournemouth,23/24,15.0
+Bradley Barcola,Lyon,PSG,23/24,45.0
+Castello Lukeba,Lyon,RB Leipzig,23/24,30.0
+Houssem Aouar,Lyon,Roma,23/24,0.0
+João Cancelo,Man City,Barcelona,23/24,0.0
+İlkay Gündoğan,Man City,Barcelona,23/24,0.0
+Cole Palmer,Man City,Chelsea,23/24,47.0
+Yangel Herrera,Man City,Girona,23/24,5.0
+Eric Bailly,Man Utd,Beşiktaş,23/24,0.0
+Jadon Sancho,Man Utd,Dortmund,23/24,0.0
+Fred,Man Utd,Fenerbahçe,23/24,9.74
+Donny van de Beek,Man Utd,Frankfurt,23/24,0.0
+Matej Kovar,Man Utd,Leverkusen,23/24,5.0
+Sead Kolasinac,Marseille,Atalanta,23/24,0.0
+Bartuğ Elmaz,Marseille,Fenerbahçe,23/24,1.4
+Cengiz Ünder,Marseille,Fenerbahçe,23/24,15.0
+Arkadiusz Milik,Marseille,Juventus,23/24,7.3
+Mattéo Guendouzi,Marseille,Lazio,23/24,0.0
+Charles De Ketelaere,Milan,Atalanta,23/24,0.0
+Ante Rebić,Milan,Beşiktaş,23/24,0.0
+Rade Krunic,Milan,Fenerbahçe,23/24,0.0
+Sandro Tonali,Milan,Newcastle,23/24,60.8
+Matteo Gabbia,Milan,Villarreal,23/24,0.0
+Axel Disasi,Monaco,Chelsea,23/24,45.0
+Ruben Aguilar,Monaco,Lens,23/24,3.5
+Pierluigi Gollini,Napoli,Atalanta,23/24,0.0
+Min-jae Kim,Napoli,Bayern,23/24,50.0
+Eljif Elmas,Napoli,RB Leipzig,23/24,24.0
+Hugo Ekitiké,PSG,Frankfurt,23/24,0.0
+Junior Dina Ebimbe,PSG,Frankfurt,23/24,6.5
+Mauro Icardi,PSG,Galatasaray,23/24,10.0
+El Chadaille Bitshiabu,PSG,RB Leipzig,23/24,15.0
+Xavi Simons,PSG,RB Leipzig,23/24,0.0
+Leandro Paredes,PSG,Roma,23/24,5.65
+Renato Sanches,PSG,Roma,23/24,0.0
+Konrad Laimer,RB Leipzig,Bayern,23/24,0.0
+Christopher Nkunku,RB Leipzig,Chelsea,23/24,60.0
+Angeliño,RB Leipzig,Galatasaray,23/24,0.0
+Dominik Szoboszlai,RB Leipzig,Liverpool,23/24,70.0
+Josko Gvardiol,RB Leipzig,Man City,23/24,90.0
+André Silva,RB Leipzig,Real Sociedad,23/24,0.0
+Angeliño,RB Leipzig,Roma,23/24,0.0
+Timo Werner,RB Leipzig,Tottenham,23/24,0.0
+Alexander Sørloth,RB Leipzig,Villarreal,23/24,10.0
+Borja Iglesias,Real Betis,Leverkusen,23/24,0.0
+Paul Akouokou,Real Betis,Lyon,23/24,3.0
+Marco Asensio,Real Madrid,PSG,23/24,0.0
+Álvaro Odriozola,Real Madrid,Real Sociedad,23/24,3.0
+Lesley Ugochukwu,Rennes,Chelsea,23/24,27.0
+Nemanja Matić,Rennes,Lyon,23/24,2.6
+Jérémy Doku,Rennes,Man City,23/24,60.0
+Hamari Traoré,Rennes,Real Sociedad,23/24,0.0
+Flavien Tait,Rennes,Samsunspor,23/24,0.0
+Serhou Guirassy,Rennes,Stuttgart,23/24,9.0
+Kubilay Kanatsızkuş,Rizespor,Göztepe,23/24,
+Justin Kluivert,Roma,Bournemouth,23/24,10.8
+Nemanja Matić,Roma,Rennes,23/24,2.5
+Celil Yüksel,Samsunspor,Göztepe,23/24,0.0
+Alexander Djiku,Strasbourg,Fenerbahçe,23/24,0.0
+Florian Müller,Stuttgart,Freiburg,23/24,1.5
+Wataru Endo,Stuttgart,Liverpool,23/24,20.0
+Eric Dier,Tottenham,Bayern,23/24,0.0
+Harry Kane,Tottenham,Bayern,23/24,95.0
+Davinson Sánchez,Tottenham,Galatasaray,23/24,9.5
+Tanguy Ndombélé,Tottenham,Galatasaray,23/24,0.0
+Sergio Reguilón,Tottenham,Man Utd,23/24,0.0
+Taha Altıkardeş,Trabzonspor,Göztepe,23/24,0.0
+Nicolas Jackson,Villarreal,Chelsea,23/24,37.0
+Iván Martín,Villarreal,Girona,23/24,2.0
+Samuel Chukwueze,Villarreal,Milan,23/24,21.1
+Nuno Tavares,Arsenal,Lazio,24/25,0.0
+Juan Musso,Atalanta,Atlético,24/25,0.0
+Teun Koopmeiners,Atalanta,Juventus,24/25,58.4
+Mitchel Bakker,Atalanta,Lille,24/25,0.0
+Hans Hateboer,Atalanta,Rennes,24/25,2.8
+Pierluigi Gollini,Atalanta,Roma,24/25,0.8
+El Bilal Touré,Atalanta,Stuttgart,24/25,0.0
+Gabriel Paulista,Atlético,Beşiktaş,24/25,0.0
+João Félix,Atlético,Chelsea,24/25,52.0
+Çağlar Söyüncü,Atlético,Fenerbahçe,24/25,8.5
+Álvaro Morata,Atlético,Milan,24/25,17.2
+Arthur Vermeeren,Atlético,RB Leipzig,24/25,0.0
+Stefan Savic,Atlético,Trabzonspor,24/25,0.0
+Clément Lenglet,Barcelona,Atlético,24/25,0.0
+Julián Araujo,Barcelona,Bournemouth,24/25,10.0
+Marc Guiu,Barcelona,Chelsea,24/25,6.0
+Sergi Roberto,Barcelona,Como,24/25,0.0
+Álex Valle,Barcelona,Como,24/25,0.0
+İlkay Gündoğan,Barcelona,Man City,24/25,0.0
+Chadi Riad,Barcelona,Real Betis,24/25,9.0
+Vitor Roque,Barcelona,Real Betis,24/25,0.0
+Mikayil Faye,Barcelona,Rennes,24/25,10.3
+Arijon Ibrahimovic,Bayern,Lazio,24/25,0.0
+Matthijs de Ligt,Bayern,Man Utd,24/25,45.0
+Noussair Mazraoui,Bayern,Man Utd,24/25,15.0
+Frans Krätzig,Bayern,Stuttgart,24/25,0.0
+Mathys Tel,Bayern,Tottenham,24/25,0.0
+Berkay Özcan,Başakşehir,Rizespor,24/25,0.0
+Cenk Tosun,Beşiktaş,Fenerbahçe,24/25,0.0
+Moatasem Al-Musrati,Beşiktaş,Monaco,24/25,0.0
+Amir Hadziahmetovic,Beşiktaş,Rizespor,24/25,0.0
+Emrecan Bulut,Beşiktaş,Rizespor,24/25,
+Rachid Ghezzal,Beşiktaş,Rizespor,24/25,0.0
+Neto,Bournemouth,Arsenal,24/25,0.0
+Philip Billing,Bournemouth,Napoli,24/25,0.0
+Lloyd Kelly,Bournemouth,Newcastle,24/25,0.0
+Dominic Solanke,Bournemouth,Tottenham,24/25,64.3
+Raheem Sterling,Chelsea,Arsenal,24/25,0.0
+Conor Gallagher,Chelsea,Atlético,24/25,42.0
+Kepa Arrizabalaga,Chelsea,Bournemouth,24/25,0.0
+Carney Chukwuemeka,Chelsea,Dortmund,24/25,0.0
+David Datro Fofana,Chelsea,Göztepe,24/25,0.0
+Renato Veiga,Chelsea,Juventus,24/25,0.0
+Malang Sarr,Chelsea,Lens,24/25,0.0
+João Félix,Chelsea,Milan,24/25,0.0
+Romelu Lukaku,Chelsea,Napoli,24/25,30.7
+Lewis Hall,Chelsea,Newcastle,24/25,33.0
+Caleb Wiley,Chelsea,Strasbourg,24/25,0.0
+Diego Moreira,Chelsea,Strasbourg,24/25,8.5
+Djordje Petrovic,Chelsea,Strasbourg,24/25,0.0
+Miguel Crespo,Fenerbahçe,Başakşehir,24/25,0.0
+Michy Batshuayi,Fenerbahçe,Galatasaray,24/25,0.0
+Samet Akaydin,Fenerbahçe,Rizespor,24/25,
+Omar Marmoush,Frankfurt,Man City,24/25,75.0
+Willian Pacho,Frankfurt,PSG,24/25,40.0
+Roland Sallai,Freiburg,Galatasaray,24/25,6.0
+Yannik Keitel,Freiburg,Stuttgart,24/25,0.0
+Nicolò Zaniolo,Galatasaray,Atalanta,24/25,0.0
+Michy Batshuayi,Galatasaray,Frankfurt,24/25,3.0
+Wilfried Zaha,Galatasaray,Lyon,24/25,0.0
+Victor Nelsson,Galatasaray,Roma,24/25,0.0
+Pau Víctor,Girona,Barcelona,24/25,5.5
+Aleix García,Girona,Leverkusen,24/25,18.0
+Artem Dovbyk,Girona,Roma,24/25,41.1
+Maximilian Beier,Hoffenheim,Dortmund,24/25,28.5
+Jacob Bruun Larsen,Hoffenheim,Stuttgart,24/25,1.7
+Juan Cuadrado,Inter,Atalanta,24/25,0.0
+Martín Satriano,Inter,Lens,24/25,0.0
+Valentín Carboni,Inter,Marseille,24/25,0.0
+Tajon Buchanan,Inter,Villarreal,24/25,0.0
+Dean Huijsen,Juventus,Bournemouth,24/25,22.1
+Filip Kostić,Juventus,Fenerbahçe,24/25,0.0
+Arthur Melo,Juventus,Girona,24/25,0.0
+Federico Chiesa,Juventus,Liverpool,24/25,12.0
+Matías Soulé,Juventus,Roma,24/25,28.6
+Ciro Immobile,Lazio,Beşiktaş,24/25,2.0
+Luca Pellegrini,Lazio,Juventus,24/25,0.0
+Nicolò Rovella,Lazio,Juventus,24/25,0.0
+Przemyslaw Frankowski,Lens,Galatasaray,24/25,0.0
+Abdukodir Khusanov,Lens,Man City,24/25,40.0
+Elye Wahi,Lens,Marseille,24/25,27.0
+Brice Samba,Lens,Rennes,24/25,14.0
+Kevin Danso,Lens,Tottenham,24/25,0.0
+Odilon Kossounou,Leverkusen,Atalanta,24/25,0.0
+Adam Hlozek,Leverkusen,Hoffenheim,24/25,18.0
+Leny Yoro,Lille,Man Utd,24/25,62.0
+Adrián San Miguel,Liverpool,Real Betis,24/25,0.0
+Maxence Caqueret,Lyon,Como,24/25,15.0
+Gift Orban,Lyon,Hoffenheim,24/25,9.0
+Mamadou Sarr,Lyon,Strasbourg,24/25,10.0
+Julián Alvarez,Man City,Atlético,24/25,75.0
+Máximo Perrone,Man City,Como,24/25,0.0
+Yan Couto,Man City,Dortmund,24/25,0.0
+Juma Bah,Man City,Lens,24/25,0.0
+Kyle Walker,Man City,Milan,24/25,0.0
+Sergio Gómez,Man City,Real Sociedad,24/25,8.7
+Jadon Sancho,Man Utd,Chelsea,24/25,0.0
+Donny van de Beek,Man Utd,Girona,24/25,0.5
+Mason Greenwood,Man Utd,Marseille,24/25,26.0
+Scott McTominay,Man Utd,Napoli,24/25,30.5
+Antony,Man Utd,Real Betis,24/25,0.0
+Willy Kambwala,Man Utd,Villarreal,24/25,10.0
+Elye Wahi,Marseille,Frankfurt,24/25,26.0
+Pau López,Marseille,Girona,24/25,0.0
+Mattéo Guendouzi,Marseille,Lazio,24/25,14.8
+Samuel Gigot,Marseille,Lazio,24/25,0.0
+Jordan Veretout,Marseille,Lyon,24/25,4.0
+Ismaël Koné,Marseille,Rennes,24/25,0.0
+Pape Gueye,Marseille,Villarreal,24/25,0.0
+Charles De Ketelaere,Milan,Atalanta,24/25,23.7
+Rade Krunic,Milan,Fenerbahçe,24/25,3.5
+Álvaro Morata,Milan,Galatasaray,24/25,0.0
+Pierre Kalulu,Milan,Juventus,24/25,0.0
+Ismaël Bennacer,Milan,Marseille,24/25,0.0
+Noah Okafor,Milan,Napoli,24/25,0.0
+Alexis Saelemaekers,Milan,Roma,24/25,0.0
+Ismail Jakobs,Monaco,Galatasaray,24/25,0.0
+Youssouf Fofana,Monaco,Milan,24/25,26.0
+Félix Lemaréchal,Monaco,Strasbourg,24/25,6.0
+Victor Osimhen,Napoli,Galatasaray,24/25,0.0
+Piotr Zielinski,Napoli,Inter,24/25,0.0
+Khvicha Kvaratskhelia,Napoli,PSG,24/25,80.0
+Natan,Napoli,Real Betis,24/25,0.0
+Leo Østigård,Napoli,Rennes,24/25,7.37
+Lloyd Kelly,Newcastle,Juventus,24/25,0.0
+Cher Ndour,PSG,Beşiktaş,24/25,0.0
+Milan Škriniar,PSG,Fenerbahçe,24/25,0.0
+Hugo Ekitiké,PSG,Frankfurt,24/25,31.5
+Randal Kolo Muani,PSG,Juventus,24/25,0.0
+Nordi Mukiele,PSG,Leverkusen,24/25,0.0
+Manuel Ugarte,PSG,Man Utd,24/25,50.0
+Xavi Simons,PSG,RB Leipzig,24/25,50.0
+Kylian Mbappé,PSG,Real Madrid,24/25,0.0
+Juan Bernat,PSG,Villarreal,24/25,0.0
+Dani Olmo,RB Leipzig,Barcelona,24/25,61.0
+Xavi Simons,RB Leipzig,PSG,24/25,0.0
+Angeliño,RB Leipzig,Roma,24/25,5.4
+Assane Diao,Real Betis,Como,24/25,12.0
+Abner,Real Betis,Lyon,24/25,8.0
+Ayoze Pérez,Real Betis,Villarreal,24/25,4.0
+Rafa Marín,Real Madrid,Napoli,24/25,12.0
+Mikel Merino,Real Sociedad,Arsenal,24/25,32.0
+Robin Le Normand,Real Sociedad,Atlético,24/25,34.5
+Arthur Theate,Rennes,Frankfurt,24/25,0.0
+Arthur Theate,Rennes,Frankfurt,24/25,13.0
+Leo Østigård,Rennes,Hoffenheim,24/25,0.0
+Jeanuël Belocian,Rennes,Leverkusen,24/25,15.0
+Martin Terrier,Rennes,Leverkusen,24/25,20.0
+Warmed Omari,Rennes,Lyon,24/25,0.0
+Amine Gouiri,Rennes,Marseille,24/25,19.0
+Désiré Doué,Rennes,PSG,24/25,50.0
+Enzo Le Fée,Rennes,Roma,24/25,23.0
+Guéla Doué,Rennes,Strasbourg,24/25,6.0
+Fabian Rieder,Rennes,Stuttgart,24/25,0.0
+Emirhan Topçu,Rizespor,Beşiktaş,24/25,3.4
+Rui Patrício,Roma,Atalanta,24/25,0.0
+Andrea Belotti,Roma,Como,24/25,4.1
+Nicola Zalewski,Roma,Inter,24/25,0.0
+Mathew Ryan,Roma,Lens,24/25,0.75
+Mario Hermoso,Roma,Leverkusen,24/25,0.0
+Tammy Abraham,Roma,Milan,24/25,0.0
+Leonardo Spinazzola,Roma,Napoli,24/25,0.0
+Andrey Santos,Strasbourg,Chelsea,24/25,0.0
+Hiroki Ito,Stuttgart,Bayern,24/25,23.5
+Ömer Beyaz,Stuttgart,Başakşehir,24/25,0.0
+Serhou Guirassy,Stuttgart,Dortmund,24/25,18.0
+Waldemar Anton,Stuttgart,Dortmund,24/25,22.5
+Anthony Rouault,Stuttgart,Rennes,24/25,13.0
+Bryan Gil,Tottenham,Girona,24/25,0.0
+Pierre-Emile Højbjerg,Tottenham,Marseille,24/25,0.0
+Emerson Royal,Tottenham,Milan,24/25,16.0
+Timo Werner,Tottenham,RB Leipzig,24/25,0.0
+Giovani Lo Celso,Tottenham,Real Betis,24/25,5.0
+Umut Güneş,Trabzonspor,Başakşehir,24/25,2.0
+Eren Elmalı,Trabzonspor,Galatasaray,24/25,4.0
+Thomas Meunier,Trabzonspor,Lille,24/25,0.0
+Nicolas Pépé,Trabzonspor,Villarreal,24/25,0.0
+Alexander Sørloth,Villarreal,Atlético,24/25,32.0
+Filip Jørgensen,Villarreal,Chelsea,24/25,24.5
+Alberto Moreno,Villarreal,Como,24/25,0.0
+Pepe Reina,Villarreal,Como,24/25,0.0
+Arnaut Danjuma,Villarreal,Girona,24/25,0.0
+Aïssa Mandi,Villarreal,Lille,24/25,0.0
+Nuno Tavares,Arsenal,Lazio,25/26,5.58
+Ethan Nwaneri,Arsenal,Marseille,25/26,0.0
+Thomas Partey,Arsenal,Villarreal,25/26,0.0
+Ademola Lookman,Atalanta,Atlético,25/26,35.0
+Juan Musso,Atalanta,Atlético,25/26,3.0
+Matteo Ruggeri,Atalanta,Atlético,25/26,17.0
+El Bilal Touré,Atalanta,Beşiktaş,25/26,0.0
+Daniel Maldini,Atalanta,Lazio,25/26,0.0
+Hugo Rincón,Athletic Club,Girona,25/26,0.0
+Giacomo Raspadori,Atlético,Atalanta,25/26,22.0
+Axel Witsel,Atlético,Girona,25/26,0.0
+Thomas Lemar,Atlético,Girona,25/26,0.0
+Arthur Vermeeren,Atlético,RB Leipzig,25/26,20.0
+Rodrigo Riquelme,Atlético,Real Betis,25/26,8.0
+Conor Gallagher,Atlético,Tottenham,25/26,40.0
+Santiago Mouriño,Atlético,Villarreal,25/26,10.0
+Álex Valle,Barcelona,Como,25/26,6.0
+Marc-André ter Stegen,Barcelona,Girona,25/26,0.0
+Ansu Fati,Barcelona,Monaco,25/26,0.0
+Dro Fernández,Barcelona,PSG,25/26,8.2
+Leroy Sané,Bayern,Galatasaray,25/26,0.0
+Sacha Boey,Bayern,Galatasaray,25/26,0.0
+Eric Dier,Bayern,Monaco,25/26,0.0
+Bryan Zaragoza,Bayern,Roma,25/26,0.0
+João Palhinha,Bayern,Tottenham,25/26,0.0
+Mathys Tel,Bayern,Tottenham,25/26,35.0
+Onur Bulut,Beşiktaş,Başakşehir,25/26,0.325
+Mert Günok,Beşiktaş,Fenerbahçe,25/26,0.0
+Kristjan Asllani,Beşiktaş,Inter,25/26,0.0
+Ernest Muci,Beşiktaş,Trabzonspor,25/26,0.0
+Milos Kerkez,Bournemouth,Liverpool,25/26,46.9
+Antoine Semenyo,Bournemouth,Man City,25/26,72.0
+Hamed Traoré,Bournemouth,Marseille,25/26,0.0
+Ilya Zabarnyi,Bournemouth,PSG,25/26,63.0
+Dean Huijsen,Bournemouth,Real Madrid,25/26,62.5
+Kepa Arrizabalaga,Chelsea,Arsenal,25/26,5.8
+Noni Madueke,Chelsea,Arsenal,25/26,56.0
+Nicolas Jackson,Chelsea,Bayern,25/26,0.0
+Djordje Petrovic,Chelsea,Bournemouth,25/26,28.9
+Aarón Anselmino,Chelsea,Dortmund,25/26,0.0
+Carney Chukwuemeka,Chelsea,Dortmund,25/26,20.0
+Marcus Bettinelli,Chelsea,Man City,25/26,2.4
+Christopher Nkunku,Chelsea,Milan,25/26,37.0
+Aarón Anselmino,Chelsea,Strasbourg,25/26,0.0
+Ben Chilwell,Chelsea,Strasbourg,25/26,0.0
+David Datro Fofana,Chelsea,Strasbourg,25/26,0.0
+Kendry Páez,Chelsea,Strasbourg,25/26,0.0
+Mathis Amougou,Chelsea,Strasbourg,25/26,14.5
+Mike Penders,Chelsea,Strasbourg,25/26,0.0
+Renato Veiga,Chelsea,Villarreal,25/26,24.5
+Jamie Gittens,Dortmund,Chelsea,25/26,56.0
+Cole Campbell,Dortmund,Hoffenheim,25/26,0.0
+Soumaïla Coulibaly,Dortmund,Strasbourg,25/26,7.5
+Cengiz Ünder,Fenerbahçe,Beşiktaş,25/26,0.0
+Diego Carlos,Fenerbahçe,Como,25/26,0.0
+Dominik Livakovic,Fenerbahçe,Girona,25/26,0.0
+Sofyan Amrabat,Fenerbahçe,Real Betis,25/26,0.0
+Sebastian Szymanski,Fenerbahçe,Rennes,25/26,9.5
+Emir Ortakaya,Fenerbahçe,Rizespor,25/26,
+İrfan Can Eğribayat,Fenerbahçe,Samsunspor,25/26,0.0
+Igor Matanovic,Frankfurt,Freiburg,25/26,6.7
+Hugo Ekitiké,Frankfurt,Liverpool,25/26,95.0
+Ritsu Doan,Freiburg,Frankfurt,25/26,21.0
+Kazımcan Karataş,Galatasaray,Başakşehir,25/26,0.0
+Przemyslaw Frankowski,Galatasaray,Rennes,25/26,0.0
+Halil Dervişoğlu,Galatasaray,Rizespor,25/26,0.0
+Taylan Antalyalı,Galatasaray,Rizespor,25/26,0.0
+Eyüp Aydın,Galatasaray,Samsunspor,25/26,0.0
+Yáser Asprilla,Girona,Galatasaray,25/26,0.0
+Miguel Gutiérrez,Girona,Napoli,25/26,18.0
+Yangel Herrera,Girona,Real Sociedad,25/26,11.0
+Junior Olaitan,Göztepe,Beşiktaş,25/26,5.0
+Rômulo,Göztepe,RB Leipzig,25/26,20.0
+Tom Bischof,Hoffenheim,Bayern,25/26,0.3
+Nicola Zalewski,Inter,Atalanta,25/26,17.5
+Kristjan Asllani,Inter,Beşiktaş,25/26,0.0
+Martín Satriano,Inter,Lens,25/26,4.75
+Benjamin Pavard,Inter,Marseille,25/26,0.0
+Tajon Buchanan,Inter,Villarreal,25/26,9.0
+Nico González,Juventus,Atlético,25/26,0.0
+Tiago Djaló,Juventus,Beşiktaş,25/26,3.5
+Luca Pellegrini,Juventus,Lazio,25/26,4.0
+Nicolò Rovella,Juventus,Lazio,25/26,17.0
+Timothy Weah,Juventus,Marseille,25/26,0.0
+Christos Mandas,Lazio,Bournemouth,25/26,0.0
+Mattéo Guendouzi,Lazio,Fenerbahçe,25/26,28.0
+Przemyslaw Frankowski,Lens,Galatasaray,25/26,7.0
+Andy Diouf,Lens,Inter,25/26,20.0
+Martín Satriano,Lens,Lyon,25/26,0.0
+Martín Satriano,Lens,Lyon,25/26,5.0
+Facundo Medina,Lens,Marseille,25/26,0.0
+Neil El Aynaoui,Lens,Roma,25/26,23.5
+Kevin Danso,Lens,Tottenham,25/26,25.0
+Piero Hincapié,Leverkusen,Arsenal,25/26,0.0
+Odilon Kossounou,Leverkusen,Atalanta,25/26,19.3
+Jonathan Tah,Leverkusen,Bayern,25/26,2.0
+Amine Adli,Leverkusen,Bournemouth,25/26,21.0
+Florian Wirtz,Leverkusen,Liverpool,25/26,125.0
+Jeremie Frimpong,Leverkusen,Liverpool,25/26,40.0
+Lukas Hradecky,Leverkusen,Monaco,25/26,3.0
+Bafodé Diakité,Lille,Bournemouth,25/26,35.0
+Edon Zhegrova,Lille,Juventus,25/26,15.5
+Jonathan David,Lille,Juventus,25/26,0.0
+Angel Gomes,Lille,Marseille,25/26,0.0
+Lucas Chevalier,Lille,PSG,25/26,40.0
+Luis Díaz,Liverpool,Bayern,25/26,70.0
+Ben Gannon-Doak,Liverpool,Bournemouth,25/26,23.2
+Jarell Quansah,Liverpool,Leverkusen,25/26,35.0
+Tyler Morton,Liverpool,Lyon,25/26,10.0
+Trent Alexander-Arnold,Liverpool,Real Madrid,25/26,10.0
+Konstantinos Tsimikas,Liverpool,Roma,25/26,0.0
+Rayan Cherki,Lyon,Man City,25/26,36.5
+Duje Caleta-Car,Lyon,Real Sociedad,25/26,0.0
+Georges Mikautadze,Lyon,Villarreal,25/26,31.0
+Máximo Perrone,Man City,Como,25/26,13.0
+Yan Couto,Man City,Dortmund,25/26,20.0
+Ederson,Man City,Fenerbahçe,25/26,11.0
+İlkay Gündoğan,Man City,Galatasaray,25/26,0.0
+Claudio Echeverri,Man City,Girona,25/26,0.0
+Vitor Reis,Man City,Girona,25/26,0.0
+Manuel Akanji,Man City,Inter,25/26,0.0
+Claudio Echeverri,Man City,Leverkusen,25/26,0.0
+Kevin De Bruyne,Man City,Napoli,25/26,0.0
+Marcus Rashford,Man Utd,Barcelona,25/26,0.0
+Alejandro Garnacho,Man Utd,Chelsea,25/26,46.2
+Rasmus Højlund,Man Utd,Napoli,25/26,0.0
+Antony,Man Utd,Real Betis,25/26,22.0
+André Onana,Man Utd,Trabzonspor,25/26,0.0
+Amine Harit,Marseille,Başakşehir,25/26,0.0
+Amir Murillo,Marseille,Beşiktaş,25/26,5.0
+Azzedine Ounahi,Marseille,Girona,25/26,6.0
+Luis Henrique,Marseille,Inter,25/26,22.8
+Samuel Gigot,Marseille,Lazio,25/26,4.3
+Chancel Mbemba,Marseille,Lille,25/26,0.0
+Adrien Rabiot,Marseille,Milan,25/26,7.0
+Quentin Merlin,Marseille,Rennes,25/26,13.0
+Valentin Rongier,Marseille,Rennes,25/26,5.5
+Robinio Vaz,Marseille,Roma,25/26,22.0
+Marco Sportiello,Milan,Atalanta,25/26,0.8
+Yunus Musah,Milan,Atalanta,25/26,0.0
+Álex Jiménez,Milan,Bournemouth,25/26,0.0
+Álvaro Morata,Milan,Como,25/26,0.0
+Pierre Kalulu,Milan,Juventus,25/26,14.3
+Tijjani Reijnders,Milan,Man City,25/26,54.9
+Malick Thiaw,Milan,Newcastle,25/26,35.0
+Devis Vásquez,Milan,Roma,25/26,0.0
+Ismail Jakobs,Monaco,Galatasaray,25/26,8.0
+Wilfried Singo,Monaco,Galatasaray,25/26,30.77
+Eliesse Ben Seghir,Monaco,Leverkusen,25/26,32.0
+Breel Embolo,Monaco,Rennes,25/26,13.0
+Giacomo Raspadori,Napoli,Atlético,25/26,22.0
+Noa Lang,Napoli,Galatasaray,25/26,0.0
+Victor Osimhen,Napoli,Galatasaray,25/26,75.0
+Natan,Napoli,Real Betis,25/26,9.0
+Rafa Marín,Napoli,Villarreal,25/26,0.0
+Lloyd Kelly,Newcastle,Juventus,25/26,17.2
+Alexander Isak,Newcastle,Liverpool,25/26,145.0
+Marco Asensio,PSG,Fenerbahçe,25/26,7.5
+Milan Škriniar,PSG,Fenerbahçe,25/26,6.0
+Noham Kamara,PSG,Lyon,25/26,0.0
+Gianluigi Donnarumma,PSG,Man City,25/26,30.0
+Carlos Soler,PSG,Real Sociedad,25/26,6.0
+Randal Kolo Muani,PSG,Tottenham,25/26,0.0
+Arnau Tenas,PSG,Villarreal,25/26,2.5
+Loïs Openda,RB Leipzig,Juventus,25/26,0.0
+Amadou Haidara,RB Leipzig,Lens,25/26,2.0
+Janis Blaswich,RB Leipzig,Leverkusen,25/26,2.0
+Benjamin Sesko,RB Leipzig,Man Utd,25/26,76.5
+Arthur Vermeeren,RB Leipzig,Marseille,25/26,0.0
+Eljif Elmas,RB Leipzig,Napoli,25/26,0.0
+Xavi Simons,RB Leipzig,Tottenham,25/26,65.0
+Johnny Cardoso,Real Betis,Atlético,25/26,24.0
+Jesús Rodríguez,Real Betis,Como,25/26,22.5
+Romain Perraud,Real Betis,Lille,25/26,3.0
+Lucas Vázquez,Real Madrid,Leverkusen,25/26,0.0
+Endrick,Real Madrid,Lyon,25/26,0.0
+Luka Modrić,Real Madrid,Milan,25/26,0.0
+Martín Zubimendi,Real Sociedad,Arsenal,25/26,70.0
+Bertuğ Yıldırım,Rennes,Başakşehir,25/26,2.2
+Doğan Alemdar,Rennes,Başakşehir,25/26,1.2
+Adrien Truffert,Rennes,Bournemouth,25/26,13.5
+Hans Hateboer,Rennes,Lyon,25/26,0.0
+Lorenz Assignon,Rennes,Stuttgart,25/26,12.0
+Kazeem Olaigbe,Rennes,Trabzonspor,25/26,5.0
+Tarık Çetin,Rizespor,Fenerbahçe,25/26,0.0
+Eldor Shomurodov,Roma,Başakşehir,25/26,0.0
+Devis Vásquez,Roma,Beşiktaş,25/26,0.0
+Tammy Abraham,Roma,Beşiktaş,25/26,0.0
+Tammy Abraham,Roma,Beşiktaş,25/26,15.0
+Nicola Zalewski,Roma,Inter,25/26,8.0
+Saud Abdulhamid,Roma,Lens,25/26,0.0
+Renato Marin,Roma,PSG,25/26,0.0
+Anthony Musaba,Samsunspor,Fenerbahçe,25/26,5.0
+Mamadou Sarr,Strasbourg,Chelsea,25/26,14.0
+Robin Risser,Strasbourg,Lens,25/26,3.0
+Alexander Nübel,Stuttgart,Bayern,25/26,0.0
+Nick Woltemade,Stuttgart,Newcastle,25/26,75.0
+Bryan Gil,Tottenham,Girona,25/26,6.0
+Pierre-Emile Højbjerg,Tottenham,Marseille,25/26,13.5
+Manor Solomon,Tottenham,Villarreal,25/26,0.0
+Uğurcan Çakır,Trabzonspor,Galatasaray,25/26,27.5
+Álex Baena,Villarreal,Atlético,25/26,42.0
