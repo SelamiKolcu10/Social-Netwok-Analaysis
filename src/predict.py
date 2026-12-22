@@ -39,3 +39,61 @@ def train_and_test(X_train, y_train, X_test, y_test, seed=42):
         "baseline_auc": roc_auc_score(y_test, X_test["adamic_adar"]),
     }
     return model, X_test[["a", "b"]].assign(probability=p), scores
+
+
+# ---- sezon ayrımlı kurulum (bölüm 5.4) -------------------------------------
+def season_split(seasons: list[str]) -> dict:
+    """5 sezon -> eğitim / test / gelecek. Her biri (özellik sezonları, cevap sezonu)."""
+    s = sorted(seasons)
+    return {"train": (s[0:3], s[3]), "test": (s[1:4], s[4]), "future": (s[2:5], None)}
+
+
+def pair_table(transfers: pd.DataFrame, clubs: pd.DataFrame, feat_seasons, label_season=None,
+               use_n2v: bool = True, seed: int = 42) -> pd.DataFrame:
+    """Sızıntısız çift tablosu: PageRank/SimRank/Node2Vec SADECE feat_seasons ile hesaplanır.
+    label = cevap sezonunda iki kulüp arasında (herhangi yönde) transfer var mı."""
+    from src.graph import club_graph, undirected
+    from src.simrank import simrank_table
+    past = transfers[transfers["season"].isin(feat_seasons)]
+    G = club_graph(past, clubs)
+    U = undirected(G)
+    pr = nx.pagerank(G, alpha=0.85, weight="count")
+    sim = simrank_table(G)
+    emb = None
+    if use_n2v:
+        from src.embedding import node2vec_vectors
+        emb = node2vec_vectors(U, seed=seed)
+    X = pair_features(U, pr, sim, emb)
+    if label_season is not None:
+        fut = transfers[transfers["season"] == label_season]
+        moved = {frozenset(p) for p in zip(fut["from_club"], fut["to_club"])}
+        X["label"] = [int(frozenset((a, b)) in moved) for a, b in zip(X["a"], X["b"])]
+    return X
+
+
+def run(transfers: pd.DataFrame, clubs: pd.DataFrame, use_n2v: bool = True, seed: int = 42):
+    """Eğit (21–24 → 24/25), test et (22–25 → 25/26), sonra gelecek sezonu (26/27) tahmin et.
+    Döner: scores (metric, value), future predictions (a, b, probability), importances."""
+    from sklearn.metrics import average_precision_score
+    split = season_split(transfers["season"].unique().tolist())
+    tr = pair_table(transfers, clubs, *split["train"], use_n2v=use_n2v, seed=seed)
+    te = pair_table(transfers, clubs, *split["test"], use_n2v=use_n2v, seed=seed)
+    fu = pair_table(transfers, clubs, *split["future"], use_n2v=use_n2v, seed=seed)
+    feats = [c for c in tr if c not in ("a", "b", "label")]
+
+    model, _, scores = train_and_test(tr[feats + ["a", "b"]], tr["label"],
+                                      te[feats + ["a", "b"]], te["label"], seed=seed)
+    scores["baseline_ap"] = average_precision_score(te["label"], te["adamic_adar"])
+    scores["positive_rate_test"] = te["label"].mean()
+    scores["train_pairs"], scores["test_pairs"] = len(tr), len(te)
+    importances = (pd.Series(model.feature_importances_, index=feats, name="importance")
+                   .sort_values(ascending=False).rename_axis("feature").reset_index())
+
+    # Gelecek sezon: eğitim + test çiftleriyle yeniden eğit, son 3 sezonun özellikleriyle tahmin et
+    both = pd.concat([tr, te], ignore_index=True)
+    final, _, _ = train_and_test(both[feats + ["a", "b"]], both["label"],
+                                 te[feats + ["a", "b"]], te["label"], seed=seed)
+    future = fu[["a", "b"]].assign(probability=final.predict_proba(fu[feats])[:, 1])
+    future = future.sort_values("probability", ascending=False, ignore_index=True)
+    meta = {"train": split["train"], "test": split["test"], "future": split["future"][0]}
+    return pd.DataFrame(scores.items(), columns=["metric", "value"]), future, importances, meta
