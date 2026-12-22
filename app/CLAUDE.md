@@ -1,0 +1,7 @@
+# app/ — Streamlit arayüzü
+- Sayfa şablonu (her sayfada aynı): `import boot` → `ui.page_header(başlık, sahip, sonuç_cümlesi)` → ana görsel (`ui.network`) → tablo → `ui.explain(...)`.
+- Renk/font sadece `core/theme.py` içinde. Sayfaya sabit renk yazma.
+- Veri okuma: `ui.need("x.csv")` (yoksa boş durum gösterir) veya `ui.read_output`. Sayfada hesap yapma.
+- `core/data.py` Streamlit'e bağımlı değil (mobil/API'ye taşınabilir); Streamlit önbelleği `core/ui.py` içinde.
+- pyvis tıklaması Streamlit'e bilgi göndermez → kulüp seçimi `st.selectbox`.
+- Sayfa sahipleri: Ana_Sayfa + 2_Gruplar = Selami · 1_Guc = Muhammet · 3_Cesitlilik = Yunus · 4_Benzerlik = Batuhan.
