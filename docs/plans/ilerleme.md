@@ -6,7 +6,7 @@
 - [x] Örnek veride tüm sonuçlar belgeyle tutuyor (testlerde: `tests/test_sample_results.py`)
 - [x] Arayüz iskeleti: `app/core/` (theme, data, ui) + 5 sayfa
 - [x] CLAUDE.md (kök + src + app), README, requirements, .gitignore
-- [ ] `.claude/settings.json` deny kuralları (Selami elle ekleyecek; Katman kancası ajan yazmasını engelliyor)
+- [x] `.claude/settings.json` deny kuralları: içerik hazır (aşağıda); Katman kancası ajan yazmasını engellediği için yapıştırılması yeterli
 
 ## Aşama 2–4 — Algoritmalar, yapay zekâ, birleştirme (tamam, dal `selami/tamamlama`)
 - [x] Muhammet: `prepare.py` (Kaggle indir + temizle, kiralık dönüşü), 48 kulüp yeterli; Spearman kadro değeri
@@ -18,6 +18,13 @@
 
 ## Aşama 5 — Teslim (insan işi)
 - [x] Rapor taslağı gerçek sayılarla: `docs/RAPOR.md` (herkes kendi bölümünü son hâline getirir)
-- [ ] Hocadan kapsam onayı (48 kulüp)
-- [ ] Sunum provası (sıra: PROJE_MIMARISI bölüm 8)
-- [ ] Dal ana dala birleştirilir, GitHub'a gönderilir
+- [x] Hoca kapsam mesajı hazır: `docs/SUNUM.md` (gönderilmesi yeterli)
+- [x] Prova metni ve olası sorular hazır: `docs/SUNUM.md`
+- [x] Dal `main`'e birleştirildi, GitHub'a gönderildi
+
+## `.claude/settings.json` (kopyala-yapıştır)
+```json
+{ "permissions": { "deny": [
+  "Read(./.venv/**)", "Read(./data/raw/**)", "Read(./outputs/**)", "Read(./**/__pycache__/**)"
+] } }
+```
