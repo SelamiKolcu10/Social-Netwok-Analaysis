@@ -6,3 +6,4 @@ node2vec
 streamlit
 pyvis
 matplotlib
+pytest
