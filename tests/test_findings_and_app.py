@@ -44,3 +44,34 @@ def test_page_runs(page):
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / page), default_timeout=120).run()
     assert not at.exception, [e.value for e in at.exception]
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_page_runs_with_one_season(page):
+    """Sezon seçilince de her sayfa hatasız açılmalı."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / page), default_timeout=120).run()
+    box = next(b for b in at.sidebar.selectbox if b.label == "Sezon")
+    if len(box.options) < 2:
+        pytest.skip("örnek veri tek sezonluk")
+    box.set_value(box.options[1]).run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+def test_pair_question_and_node2vec():
+    """Seçilen iki kulübün puanı predictions.csv ile aynı; Node2Vec listesi de açılıyor."""
+    import pandas as pd
+    from streamlit.testing.v1 import AppTest
+    path = ROOT / "outputs/predictions.csv"
+    if not path.exists() or "n2v_cos" not in pd.read_csv(path, nrows=1):
+        pytest.skip("gerçek veri tahmini yok")
+    r = pd.read_csv(path).iloc[-1]
+    at = AppTest.from_file(str(ROOT / "app/pages/4_Benzerlik_ve_Tahmin.py"), default_timeout=120).run()
+    pick = lambda label, v: next(b for b in at.selectbox if b.label == label).set_value(v).run()
+    pick("Birinci kulüp", r["b"]), pick("İkinci kulüp", r["a"])
+    shown = {m.label: m.value for m in at.metric}
+    assert shown["Model puanı"] == f"{r['probability']:.2f}"
+    assert shown["Sırası"] == f"{r['rank']} / {r['rank']}"
+    next(x for x in at.radio if x.label == "Neye göre?").set_value("Node2Vec").run()
+    assert not at.exception
+    assert any("Node2Vec benzerliği" in d.value.columns for d in at.dataframe)

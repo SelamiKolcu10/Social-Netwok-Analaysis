@@ -1,4 +1,5 @@
-"""SAHİBİ: Yunus — derece dağılımı, yoğunluk, çap. Çıktı: outputs/stats.csv"""
+"""SAHİBİ: Yunus — derece dağılımı, yoğunluk, çap.
+Çıktı: outputs/stats.csv, outputs/degrees.csv, outputs/degree_distribution.csv"""
 import networkx as nx
 import pandas as pd
 
@@ -20,5 +21,14 @@ def basic_stats(G: nx.DiGraph, U: nx.Graph) -> pd.DataFrame:
 
 
 def degree_table(G: nx.DiGraph) -> pd.DataFrame:
-    df = pd.DataFrame({"in_degree": dict(G.in_degree()), "out_degree": dict(G.out_degree())})
-    return df.rename_axis("club").reset_index()
+    """in/out_degree: kaç farklı kulüpten aldı / kaçına sattı. degree: yönsüz komşu sayısı."""
+    df = pd.DataFrame({"in_degree": dict(G.in_degree()), "out_degree": dict(G.out_degree()),
+                       "degree": dict(G.to_undirected().degree())})
+    return df.sort_values("degree", ascending=False).rename_axis("club").reset_index()
+
+
+def degree_distribution(degrees: pd.Series, network: str) -> pd.DataFrame:
+    """Derece dağılımı: her derece değerinde kaç kulüp var, P(k) ve P(K ≥ k)."""
+    n = degrees.value_counts().sort_index()
+    return pd.DataFrame({"network": network, "degree": n.index, "clubs": n.values,
+                         "p": n.values / n.sum(), "ccdf": n[::-1].cumsum()[::-1].values / n.sum()})

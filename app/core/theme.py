@@ -11,13 +11,18 @@ PAPER_2 = "#F4F6F9"
 LEAGUE_COLORS = {
     "Premier League": "#7F77DD", "La Liga": "#D4537E", "Serie A": "#378ADD",
     "Bundesliga": "#E24B4A", "Ligue 1": "#1D9E75", "Süper Lig": "#EF9F27",
+    "Liga Portugal": "#7A8B2A", "Eredivisie": "#8A5A3C",
 }
+NO_GROUP = "#B8C2CF"   # o sezon bağlantısı olmayan kulüp, ligi bilinmeyen kulüp
+
+# Heterojen ağdaki düğüm türleri
+NODE_COLORS = {"player": "#9AA7B8", "club": INK, "league": "#EF9F27", "country": "#1D9E75"}
 
 # Her kişinin sayfa etiketi rengi (sadece küçük sahiplik rozetinde kullanılır)
 OWNERS = {
     "Selami": "Louvain · Betweenness",
-    "Muhammet": "PageRank · Ters PageRank",
-    "Yunus": "DivRank · Node2Vec",
+    "Muhammet": "Veri · PageRank · Heterojen ağ",
+    "Yunus": "DivRank · Node2Vec · Derece dağılımı",
     "Batuhan": "SimRank · Random Forest",
 }
 

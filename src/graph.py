@@ -24,8 +24,12 @@ def hetero_graph(transfers, clubs, nationality=None) -> nx.MultiDiGraph:
     """Dört düğüm türlü ağ. nationality: {oyuncu: ülke}"""
     H = nx.MultiDiGraph()
     for r in clubs.itertuples():
+        H.add_node(("club", r.club))
+        if pd.isna(r.league):        # geniş ağda ligi bilinmeyen kulüp
+            continue
         H.add_edge(("club", r.club), ("league", r.league), type="plays_in")
-        H.add_edge(("league", r.league), ("country", r.country), type="located_in")
+        if not H.has_edge(("league", r.league), ("country", r.country)):
+            H.add_edge(("league", r.league), ("country", r.country), type="located_in")
     for r in transfers.itertuples():
         H.add_edge(("player", r.player), ("club", r.from_club), type="from", season=r.season)
         H.add_edge(("player", r.player), ("club", r.to_club), type="to", season=r.season)

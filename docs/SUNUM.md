@@ -2,41 +2,45 @@
 
 ## Hocaya gönderilecek kapsam mesajı (kopyala-yapıştır)
 
-> Hocam merhaba, BLM4150 Grup 11 (PageRank FC) olarak öneride 400–800 kulüp ve Portekiz/Hollanda ligleri
-> yazmıştık. Ağın okunabilir ve yorumlanabilir olması için kapsamı 6 ligin (Premier League, La Liga, Serie A,
-> Bundesliga, Ligue 1, Süper Lig) kadro değeri en yüksek 8'er kulübüne, toplam 48 kulübe daralttık.
-> 2021/22–2025/26 arasında bu kulüpler arasında 817 transfer var; ağ tek parça ve yoğunluğu 0,24, yani
-> algoritmalar için yeterli. Bu kapsam değişikliği için onayınızı rica ederiz. Saygılarımızla.
+> Hocam merhaba, BLM4150 Grup 11 (PageRank FC) olarak önerimizdeki kapsamı iki ağla karşılıyoruz.
+> Geniş ağda beş sezonda 8 ligde (İngiltere, İspanya, İtalya, Almanya, Fransa, Türkiye, Portekiz, Hollanda) oynamış
+> kulüpler ve onlarla transfer yapan kulüpler var: 714 kulüp, 9.982 kulüp kenarı; oyuncu, lig ve ülkelerle 7.318 düğüm, 32.360 kenar.
+> Ayrıntılı analizleri ise okunabilir olması için bu liglerin kadro değeri en yüksek 84 kulübünde yaptık
+> (2021/22–2025/26, 1.859 transfer). Toplam düğüm sayısı önerideki 10.000–15.000 tahmininin altında kaldı.
+> Bu kapsam için onayınızı rica ederiz. Saygılarımızla.
 
 ## Prova metni (her kişi ~2 dk, sıra bölüm 8)
 
 **1. Muhammet — problem, veri, PageRank**
 - "Kulüpler arası transferleri bir ağ olarak inceledik: düğüm kulüp, ok satan→alan."
-- Veri: Transfermarkt, 48 kulüp, 817 transfer, 5 sezon. Kiralık dönüşlerini sildik, yoksa kiralıklar iki kez sayılırdı.
-- PageRank: önemli kulüplerden oyuncu alan kulüp önemlidir. Sayıya göre Fenerbahçe, bonservise göre Bayern önde.
-- Mesaj: bonservis PageRank'i kadro değeriyle uyuşuyor (ρ=0,78), transfer sayısı uyuşmuyor (ρ=−0,14).
-- Olası soru: "Neden Türk kulüpleri önde?" → Büyük kulüplerden çok sayıda bedelsiz/ucuz oyuncu alıyorlar.
+- Veri: Transfermarkt, 8 lig, 84 kulüp, 1.859 transfer, 5 sezon. Kiralık dönüşlerini sildik, yoksa kiralıklar iki kez sayılırdı.
+- Ana ağ heterojen: oyuncu, kulüp, lig, ülke. Geniş ağda 714 kulüp ve 32.360 kenar var.
+- PageRank: önemli kulüplerden oyuncu alan kulüp önemlidir. Sayıya göre Fenerbahçe, bonservise göre Chelsea önde.
+- Mesaj: bonservis PageRank'i kadro değeriyle uyuşuyor (ρ=0,90), transfer sayısı uyuşmuyor (ρ=0,09).
+- Olası soru: "Neden Türk kulüpleri önde?" → Az satış yapan Süper Lig kulüpleri puanlarını az kulübe böler; bu puan Fenerbahçe'ye akar.
 
 **2. Selami — Louvain ve köprüler**
-- Louvain modülerliği artıracak şekilde kulüpleri gruplar: 5 grup, Q=0,23 (20 seed'de 0,22–0,23, kararlı).
-- Gruplar liglerle kısmen aynı (NMI=0,59). Fransız kulüpleri Almanya, İtalya ve İngiltere koridorlarına dağılıyor.
-- Betweenness: en büyük köprü Rennes, sonra Galatasaray ve Fenerbahçe.
-- Olası soru: "Q neden düşük?" → Transferlerin %68'i lig dışı; ağ çok bağlı (çap 3).
+- Louvain modülerliği artıracak şekilde kulüpleri gruplar: 6 grup, Q=0,24 (20 seed'de 0,22–0,24).
+- Gruplar liglerle büyük ölçüde aynı (NMI=0,69). Fransız kulüpleri 4 gruba dağılıyor, Süper Lig ile Portekiz aynı grupta.
+- Betweenness: en büyük köprü Fenerbahçe, sonra Galatasaray ve Benfica.
+- Olası soru: "Q neden düşük?" → Transferlerin %66'sı lig dışı; ağ çok bağlı (çap 3).
 
 **3. Yunus — DivRank ve Node2Vec**
+- Derece dağılımı: çoğu kulübün 20–39 ortağı var; geniş ağda az sayıda kulüp çok ortaklı.
 - DivRank'te puan o an güçlü komşuya akar; her bölgede bir lider kalır.
-- İlk 10'da bağlı çift: yönsüz PageRank 33, DivRank 12; lig sayısı 5 → 6.
+- İlk 10'da bağlı çift: yönsüz PageRank 35, DivRank 7; lig sayısı 6 → 8 (bütün ligler).
 - Adil karşılaştırma: DivRank yönsüz ağda çalıştığı için PageRank'i de yönsüz ağda hesapladık.
-- Node2Vec: rastgele yürüyüşlerde birlikte geçen kulüpler yakın vektör alır; haritada ligler kümeleniyor.
+- Node2Vec: rastgele yürüyüşlerde birlikte geçen kulüpler yakın vektör alır; aynı ligdekiler daha yakın (0,51'e 0,34).
 
 **4. Batuhan — SimRank ve tahmin**
-- SimRank: benzer kulüplerden oyuncu alan kulüpler benzerdir. Dortmund–Freiburg en benzer.
+- SimRank: benzer kulüplerden oyuncu alan kulüpler benzerdir. Oyuncu ağında Chelsea–Strasbourg (aynı sahip) öne çıkıyor.
 - Tahmin: 21–24 ile eğit, 24/25'i bil; 22–25 ile 25/26'yı test et. Özellikler her seferinde sadece geçmiş sezonlardan hesaplandı.
-- Random Forest ROC-AUC 0,688 / AP 0,251; sadece Adamic-Adar 0,661 / 0,220; rastgele AP 0,141.
+- Random Forest ROC-AUC 0,690 / AP 0,206; sadece Adamic-Adar 0,662 / 0,166; rastgele AP 0,103.
+- Dürüst bulgu: hiç transfer yapmamış çiftlerde basit yöntem önde (0,651'e 0,625).
 - Olası soru: "Sızıntı var mı?" → Yok, testle kontrol ediliyor (`test_no_leakage`).
 
 **5. Selami — canlı demo**
-- `streamlit run app/Ana_Sayfa.py` → sol menüden Galatasaray seç → Kulüp Kartı (dört algoritmadaki sırası, benzer kulüpler, olası transferler).
+- `streamlit run app/Ana_Sayfa.py` → sol menüden Galatasaray seç → Kulüp Kartı (dört algoritmadaki sırası, benzer kulüpler, olası transferler). Benzerlik ve Tahmin sayfasında iki kulüp seç (Juventus–Man City: puan 0,57, 49. sıra, yeni bağların birincisi). Sonra sezonu 25/26 yap, son olarak Ağın Tamamı sayfasını aç.
 - Yedek: internet/bilgisayar sorununa karşı her sayfanın ekran görüntüsü alınmış olsun.
 
 ## Prova kontrol listesi

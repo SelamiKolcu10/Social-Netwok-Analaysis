@@ -55,6 +55,26 @@ def power(o: Path, transfers, clubs) -> str | None:
     return text
 
 
+def network(o: Path, transfers, clubs) -> str | None:
+    ht, nat, vc = _read(o, "hetero_stats.csv"), _read(o, "nationality.csv"), _read(o, "views_compare.csv")
+    if ht is None or vc is None:
+        return None
+    total = ht.groupby(["network", "kind"])["count"].sum()
+    dot = lambda x: f"{int(x):,}".replace(",", ".")
+    text = (f"Ana heterojen ağda oyuncu, kulüp, lig ve ülke birlikte {dot(total['main', 'node'])} düğüm ve "
+            f"{dot(total['main', 'edge'])} kenar ediyor")
+    if ("wide", "node") in total.index:
+        text += f"; geniş ağda {dot(total['wide', 'node'])} düğüm ve {dot(total['wide', 'edge'])} kenar var"
+    text += "."
+    if nat is not None and len(nat):
+        text += f" Ağa en çok oyuncu veren ülke {nat.iloc[0]['country']} ({nat.iloc[0]['players']} oyuncu)."
+    r = vc[(vc["a"] == "club_count") & (vc["b"] == "hetero")]
+    if len(r):
+        text += (f" Kulüp ağı ile heterojen ağın PageRank sıraları kısmen uyuşuyor (ρ={num(r.iloc[0]['spearman'])}, "
+                 f"ilk 10'da {r.iloc[0]['top10']} ortak kulüp).")
+    return text
+
+
 def groups(o: Path, transfers, clubs) -> str | None:
     sc, seeds, bt = _read(o, "community_scores.csv"), _read(o, "community_seeds.csv"), _read(o, "betweenness.csv")
     com = _read(o, "communities.csv")
@@ -99,13 +119,14 @@ def similarity(o: Path, transfers, clubs) -> str | None:
             parts.append(f"Random Forest test sezonunda ROC-AUC {num(rf)} / AP {num(float(s['rf_ap']))} ile "
                          f"yalnız Adamic-Adar'ı ({num(ba)} / {num(float(s['baseline_ap']))}) {verb}; "
                          f"transfer yapan çift oranı %{num(100 * float(s['positive_rate_test']), 0)}.")
-        imp = _read(o, "feature_importance.csv")
-        if imp is not None:
-            parts.append(f"En etkili özellikler: {imp['feature'].iloc[0]}, {imp['feature'].iloc[1]}.")
+            if "rf_auc_new" in s:
+                rn, bn = float(s["rf_auc_new"]), float(s["baseline_auc_new"])
+                parts.append(f"Daha önce hiç transfer yapmamış çiftlerde iş daha zor: Random Forest {num(rn)}, "
+                             f"Adamic-Adar {num(bn)}.")
     return " ".join(parts) or None
 
 
-PAGES = {"home": home, "power": power, "groups": groups, "diversity": diversity, "similarity": similarity}
+PAGES = {"home": home, "network": network, "power": power, "groups": groups, "diversity": diversity, "similarity": similarity}
 
 
 def build(outputs: Path, transfers: pd.DataFrame, clubs: pd.DataFrame) -> pd.DataFrame:

@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.graph import club_graph
-from src.paths import DATA, OUTPUTS, data_dir, load_inputs
+from src.paths import DATA, OUTPUTS, data_dir, load_inputs, load_nationality
 
 # Dosya -> sahibi. Sayfalar eksik dosyada "kimin işi" yazabilsin diye.
 OUTPUT_OWNERS = {
@@ -18,11 +18,14 @@ OUTPUT_OWNERS = {
     "community_league.csv": "Selami", "community_scores.csv": "Selami", "findings.csv": "Selami",
     "divrank.csv": "Yunus", "stats.csv": "Yunus", "degrees.csv": "Yunus", "diversity.csv": "Yunus",
     "embeddings.csv": "Yunus", "embeddings_2d.csv": "Yunus",
-    "simrank.csv": "Batuhan", "simrank_compare.csv": "Batuhan", "predictions.csv": "Batuhan",
+    "degree_distribution.csv": "Yunus", "season_scores.csv": "Selami", "season_stats.csv": "Selami",
+    "hetero_stats.csv": "Muhammet", "nationality.csv": "Muhammet", "views.csv": "Muhammet",
+    "views_compare.csv": "Muhammet", "wide_stats.csv": "Muhammet", "wide_scores.csv": "Muhammet",
+    "player_simrank.csv": "Batuhan", "simrank.csv": "Batuhan", "simrank_compare.csv": "Batuhan", "predictions.csv": "Batuhan",
     "model_scores.csv": "Batuhan", "feature_importance.csv": "Batuhan",
 }
 
-INDEXED = {"simrank.csv", "embeddings.csv", "community_league.csv"}
+INDEXED = {"simrank.csv", "player_simrank.csv", "embeddings.csv", "community_league.csv"}
 
 
 def read_output(name: str, folder: Path = OUTPUTS) -> pd.DataFrame | None:
@@ -45,24 +48,52 @@ def fee_label() -> str:
     return "Bonservis (M€)" if data_dir() == DATA / "processed" else "Bonservis (M£)"
 
 
-def inputs():
+def inputs(season: str | None = None):
+    """season verilirse yalnız o sezonun transferleri ve ağı."""
     transfers, clubs = load_inputs()
+    if season:
+        transfers = transfers[transfers["season"] == season]
     return transfers, clubs, club_graph(transfers, clubs)
 
 
-def club_profile(club: str) -> dict:
-    """Kulüp Kartı için dört kişinin sonucunu tek sözlükte toplar."""
+def seasons() -> list[str]:
+    return sorted(load_inputs()[0]["season"].unique())
+
+
+def nationality() -> dict:
+    return load_nationality()
+
+
+def scores(name: str, season: str | None = None) -> pd.DataFrame | None:
+    """Ölçü tablosu: sezon seçilmediyse outputs/<name>, seçildiyse season_scores.csv'nin o sezonu
+    (sütun adları aynıdır, sayfa farkı bilmez)."""
+    if not season:
+        return read_output(name)
+    df = read_output("season_scores.csv")
+    if df is None:
+        return None
+    return df[df["season"] == season].drop(columns="season").reset_index(drop=True)
+
+
+def gephi_files() -> list[Path]:
+    return sorted((OUTPUTS / "gephi").glob("*.gexf"))
+
+
+def club_profile(club: str, season: str | None = None) -> dict:
+    """Kulüp Kartı için dört kişinin sonucunu tek sözlükte toplar.
+    Benzerlik ve tahmin her zaman beş sezonun tamamından gelir."""
     def rank(df, col):
         if df is None or club not in set(df["club"]):
             return None
         return int(df[col].rank(ascending=False, method="min")[df["club"] == club].iloc[0])
 
-    pr, dr, bt = read_output("pagerank.csv"), read_output("divrank.csv"), read_output("betweenness.csv")
-    com, sim, pred = read_output("communities.csv"), read_output("simrank.csv"), read_output("predictions.csv")
+    pr, dr, bt = (scores(f, season) for f in ("pagerank.csv", "divrank.csv", "betweenness.csv"))
+    com, sim, pred = scores("communities.csv", season), read_output("simrank.csv"), read_output("predictions.csv")
 
     group = None
     if com is not None and club in set(com["club"]):
         group = int(com.loc[com["club"] == club, "community"].iloc[0])
+        group = None if group < 0 else group       # -1: o sezon bağlantısı yok
 
     similar = None
     if sim is not None and club in sim.index:

@@ -3,7 +3,7 @@
 **BLM4150 Sosyal Ağ Analizine Giriş · Grup 11 · Güz 2026-2027**
 Selami Kolcu · Muhammet Akdaş · Yunus İnak · Batuhan Aktaş
 
-> 6 ligin değerli kulüpleri arasındaki transferleri ağ olarak kuruyoruz. Bu ağda en güçlü kulüpleri, transfer gruplarını, birbirine benzeyen kulüpleri ve gelecekte olabilecek transferleri buluyoruz.
+> 8 ligin değerli kulüpleri arasındaki transferleri ağ olarak kuruyoruz. Bu ağda en güçlü kulüpleri, transfer gruplarını, birbirine benzeyen kulüpleri ve gelecekte olabilecek transferleri buluyoruz.
 
 ## 1. Kim ne yapıyor?
 
@@ -11,16 +11,26 @@ Herkesin iki algoritması, bir ortak işi ve arayüzde bir sayfası var.
 
 | Kişi | 1. algoritma | 2. algoritma | Ortak iş | Arayüz sayfası |
 |---|---|---|---|---|
-| **Selami** | Louvain (topluluk) | Betweenness (köprü kulüpler) | Arayüzün iskeleti, sayfaları birleştirme | Gruplar ve Köprüler |
-| **Muhammet** | PageRank | Ters PageRank (satıcı kulüpler) | Veriyi indirme, temizleme, ağı kurma | Güç Sıralaması |
-| **Yunus** | DivRank | Node2Vec (kulüp vektörleri) | Derece dağılımı, yoğunluk, çap | Çeşitlilik |
-| **Batuhan** | SimRank | Random Forest (transfer tahmini) | Test ve sonuçların kontrolü | Benzerlik ve Tahmin |
+| **Selami** | Louvain (topluluk) | Betweenness (köprü kulüpler) | Arayüzün iskeleti, sezon sonuçları ve süzgeci | Ana Sayfa, Gruplar ve Köprüler |
+| **Muhammet** | PageRank | Ters PageRank (satıcı kulüpler) | Veri, temizleme, heterojen ağ, geniş ağ, görünüm karşılaştırması | Güç Sıralaması, Ağın Tamamı |
+| **Yunus** | DivRank | Node2Vec (kulüp vektörleri) | Derece dağılımı, yoğunluk, çap, Gephi dosyaları | Çeşitlilik |
+| **Batuhan** | SimRank | Random Forest (transfer tahmini) | Yeni bağ tahmini, oyuncu–kulüp SimRank, testler | Benzerlik ve Tahmin |
+
+**Kalan işler (27 Aralık 2026):**
+
+| Kişi | Yapacağı |
+|---|---|
+| **Muhammet** | Geniş ağın yeni kuralını (`prepare.py`: küme düşenler dahil, en az 5 transfer) kontrol eder, rapor 1–2'yi son hâline getirir |
+| **Selami** | Kapsam mesajını hocaya gönderir (`docs/SUNUM.md`), rapor 3 ve 6'yı son hâline getirir, demoyu dener |
+| **Yunus** | Rapor 4'e eklenen Gephi görüntüsünü ve yeni geniş ağ derece sayılarını kontrol eder, bölümünü son hâline getirir |
+| **Batuhan** | Testleri kendi bilgisayarında çalıştırır, iki kulüp sorgusunu dener (Benzerlik ve Tahmin), rapor 5'i son hâline getirir |
+| **Herkes** | Bölümünü 2 dakikada anlatır, yedek konusunu okur, toplu prova yapar |
 
 **Louvain ile betweenness neden aynı kişide?** Louvain ağı gruplara ayırır, betweenness o grupları birbirine bağlayan kulüpleri bulur. İkisi tek bir hikâye anlatır: "Transfer grupları bunlar, aralarındaki köprüler de şu kulüpler."
 
 **İşler nerede birbirine bağlı?**
 - Yunus'un DivRank listesinin çeşitliliği, Selami'nin Louvain gruplarıyla ölçülür.
-- Batuhan'ın tahmin modeli PageRank, SimRank ve Node2Vec sonuçlarını kullanır.
+- Batuhan'ın tahmin modeli PageRank, betweenness, Louvain, DivRank, SimRank ve Node2Vec sonuçlarını kullanır.
 - Herkes Muhammet'in hazırladığı ağı kullanır. O bitene kadar bölüm 9'daki örnek veriyle çalışılır, kimse beklemez.
 
 ## 2. Mimari
@@ -30,6 +40,8 @@ flowchart TD
     A["Transfermarkt CSV dosyaları"] --> B["1. Temizleme<br/>prepare.py"]
     B --> C["2. Ağ kurma<br/>graph.py"]
     C --> H["Heterojen ağ<br/>Oyuncu, Kulüp, Lig, Ülke"]
+    H --> G["Muhammet<br/>Görünüm karşılaştırması"]
+    G --> O
     H --> K["Homojen kulüp ağı<br/>satan → alan"]
     K --> S["Selami<br/>Louvain, Betweenness"]
     K --> M["Muhammet<br/>PageRank, Ters PageRank"]
@@ -54,15 +66,20 @@ flowchart TD
 pagerank-fc/
 ├── data/
 │   ├── raw/                  # indirilen CSV'ler (GitHub'a yüklenmez)
-│   ├── processed/            # transfers_clean.csv, clubs.csv
+│   ├── processed/            # transfers_clean, clubs, club_values, players (uyruk), wide_*
 │   └── sample/               # bölüm 9'daki örnek veri
 ├── src/
 │   ├── prepare.py            # Muhammet
 │   ├── graph.py              # Muhammet
 │   ├── pagerank.py           # Muhammet
+│   ├── hetero.py             # Muhammet: heterojen ve geniş ağ
 │   ├── community.py          # Selami: Louvain, Betweenness
+│   ├── seasons.py            # Selami: sezon sezon sonuçlar
+│   ├── findings.py           # Selami: sayfa sonuç cümleleri
+│   ├── dashboard.py          # Selami: docs/PageRankFC.html verisi
 │   ├── divrank.py            # Yunus
 │   ├── stats.py              # Yunus
+│   ├── export.py             # Yunus: Gephi dosyaları
 │   ├── embedding.py          # Yunus: Node2Vec
 │   ├── simrank.py            # Batuhan
 │   └── predict.py            # Batuhan: Random Forest
@@ -78,7 +95,7 @@ pagerank-fc/
 
 **Kaynak:** Kaggle'da "Football Data from Transfermarkt" (`dcaribou/transfermarkt-datasets`). Ücretsiz, API gerekmez.
 
-**Kapsam:** Premier League, La Liga, Serie A, Bundesliga, Ligue 1 ve Süper Lig. Her ligden kadro değeri en yüksek 8 kulüp, toplam 48 kulüp. Sezonlar: 2021/22 – 2025/26.
+**Kapsam:** Premier League, La Liga, Serie A, Bundesliga ve Ligue 1'den kadro değeri en yüksek 12'şer; Süper Lig, Liga Portugal ve Eredivisie'den 8'er kulüp, toplam 84. Sezonlar: 2021/22 – 2025/26. **Geniş ağ:** 5 sezonda 8 ligde oynamış kulüpler (küme düşenler dahil) ve onlarla iş yapanlar; en az 5 transferli olanlar (714).
 
 | Dosya | Ne için? |
 |---|---|
@@ -90,13 +107,13 @@ pagerank-fc/
 ### Temizleme adımları
 
 1. Sadece 5 sezonu tut. Dosyada 2026 yazının ilk transferleri de olabilir, onları çıkar.
-2. 48 kulübü seç. `clubs.csv` içindeki kadro değeri boşsa, `players.csv` içindeki oyuncu değerlerini kulübe göre topla.
-3. Hem satanı hem alanı bu 48 kulüpten olan transferleri tut.
+2. 84 kulübü seç. `clubs.csv` içindeki kadro değeri boşsa, `players.csv` içindeki oyuncu değerlerini kulübe göre topla.
+3. Hem satanı hem alanı bu 84 kulüpten olan transferleri tut.
 4. Tekrarlanan satırları ve aynı kulüpten aynı kulübe görünen satırları sil.
 5. **Kiralık dönüşlerini çıkar.** Dosyada "kiralık" sütunu görünmüyor. Bir oyuncu A'dan B'ye gidip yaklaşık bir yıl içinde bedelsiz olarak A'ya dönmüşse, dönüş satırını sil. Yoksa kiralıklar iki kez sayılır.
 6. Bonservisi boş olanları silme. Transfer sayısında kalsınlar, bonservis ağırlığında sayılmasınlar.
 
-> **İlk gün kontrolü:** Temizlikten sonra kulüpler arasında kaç transfer kaldığına bakın. Ağ çok seyrekse her ligden 8 yerine 10-12 kulüp alın. Bu kararı algoritmalara başlamadan verin.
+> **İlk gün kontrolü:** Temizlikten sonra kulüpler arasında kaç transfer kaldığına bakın. Kulüp sayısı `prepare.py` içindeki `CLUBS_PER_LEAGUE` ile değişir.
 
 ### Ortak dosya formatı
 
@@ -104,6 +121,7 @@ Herkes bu iki dosyayı okur. Sütun adlarını kimse tek başına değiştirmez.
 
 - `transfers_clean.csv`: `player, from_club, to_club, season, fee`
 - `clubs.csv`: `club, league, country`
+- Ek dosyalar: `players.csv` (`player, nationality`), `wide_transfers.csv`, `wide_clubs.csv` (aynı sütunlar)
 
 ## 4. Ağ
 
@@ -112,7 +130,7 @@ Herkes bu iki dosyayı okur. Sütun adlarını kimse tek başına değiştirmez.
 | Düğümler | Oyuncu, Kulüp, Lig, Ülke | Sadece kulüp |
 | Kenarlar | Transfer, ligi, ülkesi, uyruk | Satan kulüp → alan kulüp |
 | Ağırlık | Yok | Transfer sayısı veya toplam bonservis |
-| Nerede kullanılır? | Kulüp ağını türetmek, SimRank karşılaştırması | Bütün diğer algoritmalar |
+| Nerede kullanılır? | Kulüp ağını türetmek, görünüm karşılaştırması, SimRank karşılaştırması | Bütün diğer algoritmalar |
 
 **Yön her algoritmada aynı kullanılmaz:**
 
@@ -191,8 +209,9 @@ def betweenness(U: nx.Graph) -> pd.DataFrame:
 - **Örnek sonuç:** Modülerlik yaklaşık 0,61. En güçlü köprüler: Man City 0,377, Newcastle 0,263, Arsenal 0,237.
 - **Dikkat:** Louvain rastgelelik içerir. Örnek ağda `seed` değişince 5 veya 6 grup çıkıyor. `seed=42` sabit kalsın. Raporda 20 farklı seed deneyip modülerlik aralığını yazın.
 - **Cevaplanacak soru:** Gruplar liglerle aynı mı, yoksa ligleri aşan gruplar var mı?
-- **Çıktılar:** `communities.csv`, `betweenness.csv`
-- [ ] Louvain · [ ] Betweenness · [ ] Grup ve lig karşılaştırma tablosu · [ ] Arayüz iskeleti · [ ] Gruplar ve Köprüler sayfası
+- **Sezonlar:** `seasons.py` her sezonu ayrı ağ olarak hesaplar, arayüzdeki sezon seçimi bunu okur.
+- **Çıktılar:** `communities.csv`, `betweenness.csv`, `season_scores.csv`, `season_stats.csv`
+- [x] Louvain · [x] Betweenness · [x] Grup ve lig tablosu · [x] Sezon sonuçları · [x] Arayüz iskeleti · [x] Gruplar ve Köprüler sayfası
 
 ### 5.2 Muhammet: PageRank ve Ters PageRank
 
@@ -216,8 +235,9 @@ def pagerank_table(G: nx.DiGraph, alpha: float = 0.85) -> pd.DataFrame:
 - **Örnek sonuç:** Sayıya göre ilk sırada Beşiktaş (0,128). Ters PageRank'te ilk sırada PSG (0,088).
 - **Cevaplanacak soru:** Transfer sayısı ile bonservis farklı kulüpleri mi öne çıkarıyor?
 - **Ek kontrol:** PageRank sırası ile kadro değeri sırası ne kadar uyuşuyor? (Spearman korelasyonu)
-- **Çıktı:** `pagerank.csv`
-- [ ] Veri indirme ve temizleme · [ ] Ağ kurma · [ ] PageRank · [ ] Ters PageRank · [ ] Güç Sıralaması sayfası
+- **Heterojen ve geniş ağ:** `hetero.py` dört düğüm türünü sayar, PageRank'i heterojen ve geniş ağda da hesaplar, görünümleri karşılaştırır.
+- **Çıktılar:** `pagerank.csv`, `pagerank_value.csv`, `hetero_stats.csv`, `nationality.csv`, `views.csv`, `views_compare.csv`, `wide_stats.csv`, `wide_scores.csv`
+- [x] Veri ve temizleme · [x] Ağ kurma · [x] PageRank · [x] Ters PageRank · [x] Heterojen ve geniş ağ · [x] Güç Sıralaması ve Ağın Tamamı sayfaları
 
 ### 5.3 Yunus: DivRank ve Node2Vec
 
@@ -267,8 +287,8 @@ def node2vec_vectors(U: nx.Graph, dim=32, seed=42) -> pd.DataFrame:
 - **Adil karşılaştırma:** DivRank yönsüz ağda çalışır. Bu yüzden karşılaştırılan PageRank da yönsüz ağda hesaplanır.
 - **Çeşitlilik nasıl ölçülür?** İlk 10'da (1) kaç farklı lig, (2) kaç farklı Louvain grubu, (3) birbirine bağlı kaç çift var?
 - **Dikkat:** DivRank "her ligden bir kulüp" garantisi vermez, ağdaki komşuluğa bakar. Örnek ağda DivRank ilk 8'inde 4 farklı lig var, PageRank'te ise 8. sıradaki eşitliğe göre 4 veya 5. Yani lig sayısı artmadı, fark bağlı çift sayısında görüldü. Gerçek veride üç ölçüyü de raporlayın.
-- **Çıktılar:** `divrank.csv`, `embeddings.csv`, `stats.csv`
-- [ ] Derece, yoğunluk, çap · [ ] DivRank · [ ] PageRank karşılaştırması · [ ] Node2Vec · [ ] Çeşitlilik sayfası
+- **Çıktılar:** `divrank.csv`, `embeddings.csv`, `stats.csv`, `degree_distribution.csv`, `gephi/*.gexf`
+- [x] Derece dağılımı, yoğunluk, çap · [x] DivRank · [x] PageRank karşılaştırması · [x] Node2Vec · [x] Gephi dosyaları · [x] Gephi görüntüsü rapora · [x] Çeşitlilik sayfası
 
 > **Çap notu:** Ağ tek parça olmayabilir. Çap, en büyük bağlı parçada hesaplanır. Örnek ağda bu parça 18 kulüp ve çapı 7.
 
@@ -300,11 +320,12 @@ def most_similar(sim: pd.DataFrame, club: str, k: int = 3) -> pd.Series:
 | Eğitim | 2021/22 – 2023/24 | 2024/25 |
 | Test | 2022/23 – 2024/25 | 2025/26 |
 
-1. 48 kulüpten 1.128 farklı çift çıkar. Her çift bir satır olur.
-2. Özellikler: ortak komşu, Adamic-Adar, geçmişteki transfer sayısı, aynı lig mi, PageRank toplamı, SimRank, Node2Vec benzerliği.
+1. 84 kulüpten 3.486 farklı çift çıkar. Her çift bir satır olur.
+2. Özellikler: ortak komşu, Adamic-Adar, geçmişteki transfer sayısı, aynı lig mi, aynı Louvain grubu mu, PageRank / DivRank / betweenness / derece toplamları, SimRank, Node2Vec benzerliği.
 3. Random Forest eğitilir ve test sezonunda denenir.
 4. Başarı ROC-AUC ile ölçülür. Transfer yapan çift az olacağı için Average Precision da yazılır.
 5. Basit bir yöntemle (sadece Adamic-Adar) karşılaştırılır. Model onu geçemiyorsa bu da raporlanır.
+6. **Yeni bağlar** (daha önce hiç transfer yapmamış çiftler) ayrıca ölçülür ve arayüzde kesikli çizgiyle gösterilir.
 
 ```python
 # src/predict.py
@@ -350,10 +371,10 @@ def train_and_test(X_train, y_train, X_test, y_test, seed=42):
     return model, X_test[["a", "b"]].assign(probability=p), scores
 ```
 
-- **En önemli kural:** PageRank, SimRank ve Node2Vec, tahmin için **sadece özellik sezonlarıyla** yeniden hesaplanır. 5 sezonluk hazır sonuçlar kullanılırsa model cevabı önceden görmüş olur.
+- **En önemli kural:** Bütün ağ özellikleri, tahmin için **sadece özellik sezonlarıyla** yeniden hesaplanır. 5 sezonluk hazır sonuçlar kullanılırsa model cevabı önceden görmüş olur.
 - **Node2Vec notu:** Eğitim ve test için iki ayrı Node2Vec çalışır, vektörlerin sütunları birbirine denk gelmez. Bu yüzden vektörün kendisi değil, iki kulübün benzerliği (kosinüs) modele verilir.
-- **Çıktılar:** `simrank.csv`, `predictions.csv`, `model_scores.csv`
-- [ ] SimRank · [ ] İki ağda karşılaştırma · [ ] Çift tablosu · [ ] Random Forest · [ ] Benzerlik ve Tahmin sayfası
+- **Çıktılar:** `simrank.csv`, `player_simrank.csv`, `predictions.csv`, `model_scores.csv`
+- [x] SimRank · [x] İki ağda karşılaştırma · [x] Çift tablosu · [x] Random Forest · [x] Yeni bağ tahmini · [x] Benzerlik ve Tahmin sayfası
 
 ## 6. Arayüz tasarımı
 
@@ -362,7 +383,7 @@ def train_and_test(X_train, y_train, X_test, y_test, seed=42):
 ```text
 ┌──────────────┬────────────────────────────────────┬──────────────────────┐
 │ PageRank FC  │  Kulüp   Transfer   Lig   Grup     │  MAN CITY            │
-│              │   48        …        6      …      │  Premier League      │
+│              │   84        …        8      …      │  Premier League      │
 │ Lig      [▾] ├────────────────────────────────────┤ ──────────────────── │
 │ Sezon    [▾] │                                    │  Güç            #1   │
 │ Renk     [▾] │          ●───────●                 │  Çeşitlilik     #1   │
@@ -377,7 +398,7 @@ def train_and_test(X_train, y_train, X_test, y_test, seed=42):
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Sayfalar:** Ana Sayfa (harita ve kart) · Güç Sıralaması · Gruplar ve Köprüler · Çeşitlilik · Benzerlik ve Tahmin
+**Sayfalar:** Ana Sayfa (harita ve kart) · Güç Sıralaması · Gruplar ve Köprüler · Çeşitlilik · Benzerlik ve Tahmin · Ağın Tamamı (heterojen ağ, geniş ağ, Gephi)
 
 **Görsel kurallar:**
 
@@ -388,6 +409,7 @@ def train_and_test(X_train, y_train, X_test, y_test, seed=42):
 | Premier League / La Liga | `#7F77DD` / `#D4537E` |
 | Serie A / Bundesliga | `#378ADD` / `#E24B4A` |
 | Ligue 1 / Süper Lig | `#1D9E75` / `#EF9F27` |
+| Liga Portugal / Eredivisie | `#7A8B2A` / `#8A5A3C` |
 | Daire boyutu | Seçilen algoritmanın puanı |
 | Ok kalınlığı | Transfer sayısı |
 | Tahmin edilen bağ | Kesikli turuncu çizgi |
@@ -403,7 +425,8 @@ import streamlit as st
 from pyvis.network import Network
 
 COLORS = {"Premier League": "#7F77DD", "La Liga": "#D4537E", "Serie A": "#378ADD",
-          "Bundesliga": "#E24B4A", "Ligue 1": "#1D9E75", "Süper Lig": "#EF9F27"}
+          "Bundesliga": "#E24B4A", "Ligue 1": "#1D9E75", "Süper Lig": "#EF9F27",
+          "Liga Portugal": "#7A8B2A", "Eredivisie": "#8A5A3C"}
 
 def draw(G: nx.DiGraph, score: dict, selected=None, height=560) -> str:
     net = Network(height=f"{height}px", width="100%", directed=True, cdn_resources="in_line")
@@ -456,7 +479,7 @@ streamlit run app/Ana_Sayfa.py
 | Random Forest basit yöntemi geçemez | İkisini de raporlayın, nedenini tartışın |
 | Sunumda internet yok | Arayüz yerel çalışır, ekran görüntülerini de yanınıza alın |
 
-**Hocaya söylenecek kapsam değişikliği:** Öneride 400–800 kulüp ve Portekiz/Hollanda ligleri yazıyor. Şimdiki plan 6 lig ve 48 kulüp. "Ağ okunabilir olsun diye kapsamı daralttık" deyin ve onayını alın.
+**Hocaya söylenecek kapsam değişikliği:** Önerideki 8 lig ve 400–800 kulüp ölçeğini 714 kulüplük geniş ağ karşılıyor. Ayrıntılı analizler okunabilir olsun diye 84 kulüpte. Toplam düğüm (7.318) tahminin altında. Mesaj metni: `docs/SUNUM.md`.
 
 **Sunum sırası:**
 1. Muhammet: problem, veri, ağ, PageRank
@@ -466,9 +489,9 @@ streamlit run app/Ana_Sayfa.py
 5. Selami: arayüzde bir kulübün kartını canlı açar
 
 **Teslimden önce:**
-- [ ] Kesin düğüm ve kenar sayıları rapora yazıldı
-- [ ] Örnek ağın sonuçları gerçek sonuç gibi kullanılmadı
-- [ ] Tahmin modelinde gelecek sezon bilgisi yok
+- [x] Kesin düğüm ve kenar sayıları rapora yazıldı
+- [x] Örnek ağın sonuçları gerçek sonuç gibi kullanılmadı
+- [x] Tahmin modelinde gelecek sezon bilgisi yok
 - [ ] Herkes kendi algoritmasını tahtada anlatabiliyor
 
 ## 9. Örnek veri

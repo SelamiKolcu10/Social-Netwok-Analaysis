@@ -22,6 +22,14 @@
 - [x] Prova metni ve olası sorular hazır: `docs/SUNUM.md`
 - [x] Dal `main`'e birleştirildi, GitHub'a gönderildi
 
+## Aşama 6 — Öneriyle tam uyum (dal `selami/oneri-tamamlama`)
+- [x] 8 lig, 84 kulüp; 714 kulüplük geniş ağ (küme düşenler dahil, en az 5 transfer); uyruk bağlı heterojen ağ ve görünüm karşılaştırması
+- [x] Sezon sonuçları ve süzgeci, derece dağılımı, Gephi dosyaları, yeni bağ tahmini, oyuncu–kulüp SimRank arayüzde
+- [x] `docs/PageRankFC.html`, `docs/Gorev.html`, rapor ve sunum metni yeni sayılarla
+- [x] Gephi görüntüsü raporda (`docs/gephi_kulup_agi.png`)
+- [x] İki kulüp sorgusu ("transfer yapar mı?") ve Node2Vec yakınları: Streamlit ve `PageRankFC.html`
+- [ ] İnsan işi: hocaya kapsam mesajı, herkes kendi rapor bölümü, prova (kişi kişi: `docs/PROJE_MIMARISI.md` bölüm 1)
+
 ## `.claude/settings.json` (kopyala-yapıştır)
 ```json
 { "permissions": { "deny": [

@@ -22,3 +22,17 @@ def load_values() -> pd.DataFrame | None:
     """Kadro değerleri (club, squad_value M€). Sadece gerçek veride var."""
     p = data_dir() / "club_values.csv"
     return pd.read_csv(p) if p.exists() else None
+
+
+def load_nationality() -> dict:
+    """{oyuncu: ülke}. Sadece gerçek veride var, örnek veride boş."""
+    p = data_dir() / "players.csv"
+    return dict(pd.read_csv(p).itertuples(index=False)) if p.exists() else {}
+
+
+def load_wide() -> tuple[pd.DataFrame, pd.DataFrame] | None:
+    """Geniş ağ (transferler, kulüpler). Sadece gerçek veride var."""
+    d = data_dir()
+    if not (d / "wide_transfers.csv").exists():
+        return None
+    return pd.read_csv(d / "wide_transfers.csv"), pd.read_csv(d / "wide_clubs.csv")

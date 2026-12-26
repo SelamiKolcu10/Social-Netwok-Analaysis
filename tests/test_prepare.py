@@ -40,7 +40,7 @@ def _raw():
 
 def test_clean_rules():
     t, c, values = prepare.clean(*_raw(), k=2)
-    assert len(c) == 12 and set(c.columns) == {"club", "league", "country"}
+    assert len(c) == 2 * len(prepare.LEAGUES) and set(c.columns) == {"club", "league", "country"}
     assert "Eski" not in set(c["club"])
     assert list(t.columns) == ["player", "from_club", "to_club", "season", "fee"]
     assert sorted(t["player"]) == ["P1", "P2", "P3", "P8", "P8"]
@@ -55,3 +55,58 @@ def test_drop_loan_returns_only_within_window():
     out = prepare.drop_loan_returns(t, days=400)
     assert len(t) - len(out) == 1
     assert not ((out["player_id"] == 2) & (out["from_club_id"] == 303)).any()
+
+
+def test_clubs_per_league_can_differ():
+    _, players, clubs = _raw()
+    k = {code: (2 if code == "GB1" else 1) for code in prepare.LEAGUES}
+    top = prepare.select_clubs(clubs, players, k)["domestic_competition_id"].value_counts()
+    assert top["GB1"] == 2 and top.sum() == len(prepare.LEAGUES) + 1
+    assert set(prepare.CLUBS_PER_LEAGUE) == set(prepare.LEAGUES)
+
+
+def test_same_name_players_stay_apart():
+    t, _, clubs = _raw()
+    t.loc[t["player_id"].isin([1, 3]), "player_name"] = "Vitinha"
+    label = prepare.player_labels(t, clubs)
+    assert label[1] == "Vitinha (1)" and label[3] == "Vitinha (3)" and label[2] == "P2"
+
+
+def test_clean_wide():
+    t, players, clubs = _raw()
+    extra = t.iloc[[0]].assign(player_id=50, player_name="P50")
+    t = pd.concat([t,
+                   extra.assign(to_club_id=5000, to_club_name="Dış Kulüp"),
+                   extra.assign(player_id=51, player_name="P51", to_club_id=6000, to_club_name="K103 U21"),
+                   extra.assign(player_id=52, player_name="P52", to_club_id=515, to_club_name="Without Club"),
+                   ], ignore_index=True)
+    comps = pd.DataFrame({"competition_id": ["GB1"], "name": ["premier-league"], "country_name": ["England"]})
+    wt, wc = prepare.clean_wide(t, players, clubs, comps, min_transfers=1)
+    names = set(wc["club"])
+    assert "Dış Kulüp" in names and "K103 U21" not in names and "Without Club" not in names
+    assert "K101" in names                          # ana ağa seçilmeyen lig kulübü geniş ağda var
+    assert wc.loc[wc["club"] == "Dış Kulüp", "league"].isna().all()
+    assert not ((wt["player"] == "P2") & (wt["to_club"] == "K103")).any()      # kiralık dönüşü yok
+    assert "Willem II" not in {n for n in ["Willem II"] if prepare.YOUTH.search(n)}
+
+
+def test_clean_wide_keeps_relegated_clubs():
+    """2022'de küme düşen kulüp geniş ağın çekirdeğinde; 5 sezondan önce düşen değil."""
+    t, players, clubs = _raw()
+    row = t.iloc[[0]]
+    t = pd.concat([row.assign(player_id=60 + i, player_name=f"P{60 + i}", from_club_id=a, from_club_name=an,
+                              to_club_id=b, to_club_name=bn)
+                   for i, (a, an, b, bn) in enumerate([(7000, "Düşen", 8000, "Alıcı"), (7001, "Eski", 8001, "Uzak")])])
+    old = clubs.iloc[[0]]
+    clubs = pd.concat([clubs, old.assign(club_id=7000, name="Düşen", last_season=2022),
+                       old.assign(club_id=7001, name="Eski", last_season=2015)], ignore_index=True)
+    comps = pd.DataFrame({"competition_id": ["GB1"], "name": ["premier-league"], "country_name": ["England"]})
+    _, wc = prepare.clean_wide(t, players, clubs, comps, min_transfers=1)
+    assert set(wc["club"]) == {"Düşen", "Alıcı"}
+
+
+def test_nationality_shares_country_names_with_leagues():
+    t, players, clubs = _raw()
+    people = pd.DataFrame({"player_id": [1, 2], "country_of_citizenship": ["England", "Peru"]})
+    n = dict(prepare.nationality_table(t, people, clubs, ["P1", "P2"]).itertuples(index=False))
+    assert n == {"P1": "İngiltere", "P2": "Peru"}

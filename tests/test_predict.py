@@ -33,5 +33,8 @@ def test_run_end_to_end(multi_season):
         assert 0 <= s[k] <= 1
     assert future["probability"].between(0, 1).all()
     assert future["probability"].is_monotonic_decreasing
+    n = len(c)
+    assert future["rank"].tolist() == list(range(1, n * (n - 1) // 2 + 1))      # her çift sorgulanabilir
+    assert {"n2v_cos", "simrank", "past", "common"} <= set(future.columns)
     assert meta["future"] == ["23/24", "24/25", "25/26"]
     assert abs(imp["importance"].sum() - 1) < 1e-9
