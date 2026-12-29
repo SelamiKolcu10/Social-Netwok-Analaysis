@@ -120,7 +120,7 @@ footer{padding-block:28px 44px;font-size:.92rem;color:var(--muted)}[data-page][h
 
 <div data-page="harita">
  <div class="hero home"><div class="w"><div><h1>PageRank FC</h1><p><span id="heroSum"></span> Dördümüz aynı transfer ağına dört ayrı soru sorduk. Bir formaya dokun, cevabı ağ üzerinde gör.</p></div><div class="squad" id="squad"></div></div></div>
- <section><div class="w"><div class="head"><h2>Kulüp haritası</h2><p class="muted">Her nokta bir kulüp, her çizgi en az bir transfer. Kulübü sürükle ya da dokunup kartını aç. Sezon seçince bütün sonuçlar o sezona döner; oyuncu, lig ve ülkeleri de ekleyebilirsin.</p></div><div id="slot-harita"></div></div></section>
+ <section><div class="w"><div class="head"><h2>Kulüp haritası</h2><p class="muted">Her nokta bir kulüp, her çizgi en az bir transfer. Bir kulübü sürükleyince grubu da gelir, dokununca kartı açılır. Sezon seçince bütün sonuçlar o sezona döner; oyuncu, lig ve ülkeleri de ekleyebilirsin.</p></div><div id="slot-harita"></div></div></section>
 </div>
 
 <div data-page="muhammet" hidden>
@@ -347,7 +347,9 @@ function relink(){const seen=new Set();Object.values(pAll).forEach(p=>{p.moves=[
 relink();
 
 // seeded starting positions: each league starts in its own sector
-clubs.forEach((n,i)=>{const a=n.li/NL*Math.PI*2+(i%8)*0.09,r=230+(i%3)*30;n.x=Math.cos(a)*r;n.y=Math.sin(a)*r});
+function seed(){ALL.forEach(n=>{n.x=n.y=n.fx=n.fy=undefined;n.vx=n.vy=0});
+  clubs.forEach((n,i)=>{const a=n.li/NL*Math.PI*2+(i%8)*0.09,r=230+(i%3)*30;n.x=Math.cos(a)*r;n.y=Math.sin(a)*r})}
+seed();
 function placeNew(n){
   if(Number.isFinite(n.x))return;
   if(n.type==='league'){const a=n.li/NL*Math.PI*2;n.x=Math.cos(a)*320;n.y=Math.sin(a)*320}
@@ -393,8 +395,12 @@ function applyForces(){
   sim.force('x',d3.forceX(n=>{const t=target(n);return t?t[0]:0}).strength(n=>target(n)?0.45:(split?0.012:0.05)));
   sim.force('y',d3.forceY(n=>{const t=target(n);return t?t[1]:0}).strength(n=>target(n)?0.45:(split?0.012:0.05)));
 }
+// elle taşınan gruplar, dizilim değişene kadar yerinde kalır
+let layKey='';
+function unpin(){[...clubs,...leagueNodes,...countryNodes,...natNodes,...Object.values(pAll)].forEach(n=>{n.fx=n.fy=undefined})}
 function rebuild(heat){
   layout();
+  const key=[page,st.view,mode[page],st.view==='all'?'':season,st.view==='ego'?cur+newOnly:''].join('|');if(key!==layKey){layKey=key;unpin()}
   vis=ALL.filter(visible);visSet=new Set(vis);vis.forEach(placeNew);
   const both=l=>visSet.has(l.source)&&visSet.has(l.target);
   links=[...tLinks.filter(both),...(st.layers.league?plLinks.filter(both):[]),...lcLinks.filter(both),...(st.layers.player?pcLinks.filter(both):[]),...(st.layers.player&&st.layers.country?pnLinks.filter(both):[])];
@@ -410,8 +416,7 @@ function rebuild(heat){
 // view transform
 let W=0,Hh=0,dpr=1,T=d3.zoomIdentity,userZoomed=false,full=false,fitTimer=0;
 const zoom=d3.zoom().scaleExtent([0.12,8]).clickDistance(4)
-  .filter(ev=>{if(ev.type==='wheel'){if(full||ev.ctrlKey||ev.metaKey)return true;toast('Yakınlaştırmak için Ctrl + tekerlek ya da +/− düğmeleri');return false}
-    if(ev.type==='dblclick')return false;return !ev.button})
+  .filter(ev=>ev.type==='wheel'||(ev.type!=='dblclick'&&!ev.button))
   .on('zoom',ev=>{T=ev.transform;if(ev.sourceEvent)userZoomed=true;draw()});
 function bounds(){let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;vis.forEach(n=>{const r=rad(n);a=Math.min(a,n.x-r);b=Math.min(b,n.y-r);c=Math.max(c,n.x+r);d=Math.max(d,n.y+r)});return [a,b,c,d]}
 function fit(anim){if(!vis.length||!W)return;const [x0,y0,x1,y1]=bounds(),pad=W<500?24:48;
@@ -425,16 +430,23 @@ const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce
 function find(px,py){const [x,y]=T.invert([px,py]),slop=6/T.k;let best=null,bd=Infinity;
   for(const pass of [0,1]){for(const n of vis){if((n.type==='player')!==(pass===1))continue;const d=Math.hypot(n.x-x,n.y-y);if(d<rad(n)+slop&&d<bd){bd=d;best=n}}if(best)return best}return null}
 
-let sel=byName['Fenerbahçe'],hov=null,moved=0;
+let sel=byName['Fenerbahçe'],hov=null,moved=0,heated=false,grp=[];
+// sürüklenen kulüple birlikte gidenler: haritada aynı renkte olanlar (lig ya da Louvain grubu)
+function groupOf(n){if(n.type==='player'||!n.l)return [n];
+  if(st.color==='league'||n.type!=='club')return vis.filter(m=>m.type!=='player'&&m.l===n.l);
+  return n.g<0?[n]:vis.filter(m=>m.type==='club'&&m.g===n.g)}
+// oyuncular, kulüplerinin ne kadarı taşınıyorsa o oranda peşinden gelir
+function followers(g){const S=new Set(g);return vis.filter(p=>p.type==='player'&&!S.has(p)&&p.fx==null).map(p=>{const c=[...p.clubs].map(x=>byName[x]).filter(x=>visSet.has(x));return [p,c.filter(x=>S.has(x)).length/(c.length||1)]}).filter(f=>f[1])}
+let tail=[];
 const drag=d3.drag().container(cv).clickDistance(4)
   .subject(ev=>find(ev.x,ev.y)||null)
-  .on('start',ev=>{moved=0;heated=false;const n=ev.subject;n.fx=n.x;n.fy=n.y})
-  .on('drag',ev=>{const n=ev.subject;moved+=Math.abs(ev.dx)+Math.abs(ev.dy);
-    if(!heated&&moved>=4){heated=true;sim.alphaTarget(0.25).restart();box.classList.add('dragging')}
-    n.fx+=ev.dx/T.k;n.fy+=ev.dy/T.k;if(!heated)draw()})
-  .on('end',ev=>{const n=ev.subject;if(heated)sim.alphaTarget(0);n.fx=null;n.fy=null;box.classList.remove('dragging');if(moved<4)select(n)});
-let heated=false;
+  .on('start',()=>{moved=0;heated=false})
+  .on('drag',ev=>{moved+=Math.abs(ev.dx)+Math.abs(ev.dy);
+    if(!heated){if(moved<4)return;heated=true;userZoomed=true;d3.select(cv).interrupt();grp=groupOf(ev.subject);tail=followers(grp);grp.forEach(n=>{n.fx=n.x;n.fy=n.y});box.classList.add('dragging')}
+    const dx=ev.dx/T.k,dy=ev.dy/T.k;grp.forEach(n=>{n.x=n.fx+=dx;n.y=n.fy+=dy});tail.forEach(([p,w])=>{p.x+=dx*w;p.y+=dy*w});draw()})
+  .on('end',ev=>{box.classList.remove('dragging');if(moved<4)select(ev.subject)});
 d3.select(cv).call(drag).call(zoom);
+box.addEventListener('wheel',e=>e.preventDefault(),{passive:false}); // yakınlaştırma sınırında da sayfa kaymasın
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const r=cv.getBoundingClientRect(),n=find(e.clientX-r.left,e.clientY-r.top);
   box.classList.toggle('onnode',!!n);if(n!==hov){hov=n;if(sim.alpha()<sim.alphaMin())draw()}});
 cv.addEventListener('pointerleave',()=>{if(hov){hov=null;draw()}box.classList.remove('onnode')});
@@ -594,7 +606,7 @@ const MODES={
  selami:['Dizilim',{group:'Louvain grupları',league:'Ligler',all:'Bir arada'},'group'],
  yunus:['Ortadaki',{d:'DivRank ilk 10',u:'PageRank ilk 10',n2v:'Node2Vec konumu'},'d'],
  batuhan:['Göster',{pairs:'En olası 15 çift',ego:'Kulübün ortakları',sim:'Kulübün benzerleri',psim:'Oyuncu ağında benzerleri',n2v:'Node2Vec yakınları'},'ego']};
-const HINT={harita:'Gizlemek için renge tıkla, yalnız onu görmek için çift tıkla. Yakınlaştırmak için Ctrl + tekerlek ya da iki parmak.',
+const HINT={harita:'Gizlemek için renge tıkla, yalnız onu görmek için çift tıkla. Tekerlek ya da iki parmakla yakınlaştır. Bir kulübü sürükle, aynı renktekiler de gelir ve bıraktığın yerde kalır.',
  muhammet:'Dairedeki sayı kulübün sırası. Bir kulübe dokun, aldığı ve sattığı oyuncuların yönünü gör.',selami:'Bir kulübe dokun, hangi gruplarla iş yaptığını gör.',
  yunus:'Mavi çizgi: ilk 10 içinde birbiriyle transfer yapmış çift. Node2Vec görünümünde daireler üst üste binmesin diye hafifçe kaydırıldı.',batuhan:'Çizgi kalınlığı olasılığı ya da benzerliği gösterir.'};
 const mode={};Object.keys(MODES).forEach(k=>{mode[k]=MODES[k][2]});
@@ -658,7 +670,7 @@ function route(){const h=location.hash.slice(1);if(was==='harita')gen={view:st.v
     document.querySelectorAll('.gen').forEach(g=>{g.hidden=!!M});$('modeGrp').hidden=!M;$('newGrp').hidden=page!=='batuhan';$('hint').textContent=HINT[page];
     if(M){sel=null;$('modeLb').textContent=M[0];$('modeSeg').innerHTML=Object.entries(M[1]).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===mode[page]}">${t}</button>`).join('')}
     else{Object.assign(st,gen);sel=byName[cur]}
-    sync();rebuild(0);sim.alpha(1);for(let i=0;i<260;i++)sim.tick();resize();fit(false);sim.alpha(.04).restart()}
+    seed();sim.randomSource(d3.randomLcg(42));sync();rebuild(0);sim.alpha(1);for(let i=0;i<260;i++)sim.tick();resize();fit(false);sim.alpha(.04).restart()}
   else sim.stop();
   DRAW[page]&&DRAW[page]();scrollTo(0,0)}
 onPick=c=>selectClub(c);
